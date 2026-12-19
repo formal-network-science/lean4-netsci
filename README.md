@@ -37,8 +37,16 @@ flowchart TD
   lean4_netsci["lean4-netsci<br/>NetworkScience"]
   lean4_netsci_community_detection["community-detection<br/>NetSciCommunityDetection"]
   lean4_netsci_network_generation["network-generation<br/>NetSciNetworkGeneration"]
+  lean4_netsci_graph_theory["graph-theory<br/>NetSciGraphTheory"]
+  lean4_netsci_random_graphs["random-graphs<br/>NetSciRandomGraphs"]
+  lean4_netsci_spectral["spectral<br/>NetSciSpectral"]
+  lean4_netsci_statistics["statistics<br/>NetSciStatistics"]
   lean4_netsci --> lean4_netsci_community_detection
   lean4_netsci --> lean4_netsci_network_generation
+  lean4_netsci --> lean4_netsci_graph_theory
+  lean4_netsci --> lean4_netsci_random_graphs
+  lean4_netsci --> lean4_netsci_spectral
+  lean4_netsci --> lean4_netsci_statistics
 ```
 
 <!-- END collection:graph -->
@@ -51,6 +59,10 @@ flowchart TD
 | root | [lean4-netsci](https://github.com/formal-network-science/lean4-netsci) | `NetworkScience` | General network science, which every repository shares: nothing yet. Its foundations list what the papers of the hubs need first: simple graphs and their partitions into blocks, degrees and the counts of edges between blocks, the graphs and multigraphs with given degrees and block counts, and distributions and Markov chains on finite sets of graphs and partitions |
 | hub of methods: Community detection | [lean4-netsci-community-detection](https://github.com/formal-network-science/lean4-netsci-community-detection) | `NetSciCommunityDetection` | What the papers on inferring the communities of a network share and the root library does not hold: nothing yet. Its catalog has the papers on the stochastic block model on simple graphs, which share the repository lean4-sbm: its models and their exact likelihoods, Bayesian inference and description length, the nested model, the algorithms that optimize and sample its posterior, the generation of networks from it, its quality of fit, and the connectivity of the communities it finds |
 | hub of methods: Network generation | [lean4-netsci-network-generation](https://github.com/formal-network-science/lean4-netsci-network-generation) | `NetSciNetworkGeneration` | What the papers on generating networks share and the root library does not hold: nothing yet. Its catalog is for the papers on the models that generate networks, the algorithms that sample them, and the properties of the networks they generate |
+| hub of theory: Graph theory | [lean4-netsci-graph-theory](https://github.com/formal-network-science/lean4-netsci-graph-theory) | `NetSciGraphTheory` | What the papers on graph theory share and the root library does not hold: nothing yet. Its catalog is for the papers on the structure of graphs and of classes of graphs, connectivity and cuts, degree sequences and their realizations, and the counting of graphs |
+| hub of theory: Random graphs | [lean4-netsci-random-graphs](https://github.com/formal-network-science/lean4-netsci-random-graphs) | `NetSciRandomGraphs` | What the papers on random graphs share and the root library does not hold: nothing yet. Its catalog is for the papers on the probability of random graph models, their thresholds and phase transitions, the giant component, degree distributions and distances, and graph limits |
+| hub of theory: Spectral graph theory | [lean4-netsci-spectral](https://github.com/formal-network-science/lean4-netsci-spectral) | `NetSciSpectral` | What the papers on spectral graph theory share and the root library does not hold: nothing yet. Its catalog is for the papers on the spectra of the adjacency matrix and of Laplacians, Cheeger inequalities and expansion, and the non-backtracking and Bethe Hessian operators |
+| hub of theory: The statistics of networks | [lean4-netsci-statistics](https://github.com/formal-network-science/lean4-netsci-statistics) | `NetSciStatistics` | What the papers on the statistics of networks share and the root library does not hold: nothing yet. Its catalog is for the papers on the identifiability of network models, the consistency of their estimators, detectability thresholds and minimax rates |
 
 <!-- END collection:tree -->
 
@@ -74,6 +86,10 @@ the collection at one commit, the train:
 | NetworkScience | [`bd5e5c2`](https://github.com/formal-network-science/lean4-netsci/commit/bd5e5c2baecf29c00ca4c148df9d35da51073fdf) |
 | NetSciCommunityDetection | [`9eaa2b6`](https://github.com/formal-network-science/lean4-netsci-community-detection/commit/9eaa2b659a9c4f3b9b495407cc52656a9696b811) |
 | NetSciNetworkGeneration | [`5b2412b`](https://github.com/formal-network-science/lean4-netsci-network-generation/commit/5b2412b68afe3872904a450ca6173c4343ece794) |
+| NetSciGraphTheory | [`3ebb89c`](https://github.com/formal-network-science/lean4-netsci-graph-theory/commit/3ebb89cf5b08eacfdf4c49139fd34b588b8504b6) |
+| NetSciRandomGraphs | [`e956a06`](https://github.com/formal-network-science/lean4-netsci-random-graphs/commit/e956a064e3a09b4487398e4d4e7d675e1093deef) |
+| NetSciSpectral | [`e8f1b8c`](https://github.com/formal-network-science/lean4-netsci-spectral/commit/e8f1b8ce4749b38267c4d21dae53eee637708b90) |
+| NetSciStatistics | [`f9df33a`](https://github.com/formal-network-science/lean4-netsci-statistics/commit/f9df33a138dd6abc6b92c1e0be70725966564bd6) |
 
 <!-- END collection:train -->
 
@@ -112,6 +128,10 @@ part belongs.
 | [lean4-netsci](https://github.com/formal-network-science/lean4-netsci) | root | - | v4.37.0-rc1 | always | General network science, which every repository shares: nothing yet. Its foundations list what the papers of the hubs need first: simple graphs and their partitions into blocks, degrees and the counts of edges between blocks, the graphs and multigraphs with given degrees and block counts, and distributions and Markov chains on finite sets of graphs and partitions |
 | [lean4-netsci-community-detection](https://github.com/formal-network-science/lean4-netsci-community-detection) | hub | lean4-netsci | v4.37.0-rc1 | always | What the papers on inferring the communities of a network share and the root library does not hold: nothing yet. Its catalog has the papers on the stochastic block model on simple graphs, which share the repository lean4-sbm: its models and their exact likelihoods, Bayesian inference and description length, the nested model, the algorithms that optimize and sample its posterior, the generation of networks from it, its quality of fit, and the connectivity of the communities it finds |
 | [lean4-netsci-network-generation](https://github.com/formal-network-science/lean4-netsci-network-generation) | hub | lean4-netsci | v4.37.0-rc1 | always | What the papers on generating networks share and the root library does not hold: nothing yet. Its catalog is for the papers on the models that generate networks, the algorithms that sample them, and the properties of the networks they generate |
+| [lean4-netsci-graph-theory](https://github.com/formal-network-science/lean4-netsci-graph-theory) | hub | lean4-netsci | v4.37.0-rc1 | always | What the papers on graph theory share and the root library does not hold: nothing yet. Its catalog is for the papers on the structure of graphs and of classes of graphs, connectivity and cuts, degree sequences and their realizations, and the counting of graphs |
+| [lean4-netsci-random-graphs](https://github.com/formal-network-science/lean4-netsci-random-graphs) | hub | lean4-netsci | v4.37.0-rc1 | always | What the papers on random graphs share and the root library does not hold: nothing yet. Its catalog is for the papers on the probability of random graph models, their thresholds and phase transitions, the giant component, degree distributions and distances, and graph limits |
+| [lean4-netsci-spectral](https://github.com/formal-network-science/lean4-netsci-spectral) | hub | lean4-netsci | v4.37.0-rc1 | always | What the papers on spectral graph theory share and the root library does not hold: nothing yet. Its catalog is for the papers on the spectra of the adjacency matrix and of Laplacians, Cheeger inequalities and expansion, and the non-backtracking and Bethe Hessian operators |
+| [lean4-netsci-statistics](https://github.com/formal-network-science/lean4-netsci-statistics) | hub | lean4-netsci | v4.37.0-rc1 | always | What the papers on the statistics of networks share and the root library does not hold: nothing yet. Its catalog is for the papers on the identifiability of network models, the consistency of their estimators, detectability thresholds and minimax rates |
 | [formalize-math-paper](https://github.com/vltanh/formalize-math-paper) | tool | - | - | no | The procedure that formalizes each paper |
 
 <!-- END collection:repositories -->

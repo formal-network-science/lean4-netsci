@@ -30,13 +30,16 @@ repositories below it share:
 | Root | [lean4-netsci](https://github.com/formal-network-science/lean4-netsci) | `NetworkScience` | general network science, which every repository shares, and the mathematics it needs; also the registry, the foundations, these conventions, the workflow and the tools |
 | Hub of methods | [lean4-netsci-community-detection](https://github.com/formal-network-science/lean4-netsci-community-detection) | `NetSciCommunityDetection` | what the papers on the methods that detect the communities of a network share; their catalog |
 | Hub of methods | [lean4-netsci-network-generation](https://github.com/formal-network-science/lean4-netsci-network-generation) | `NetSciNetworkGeneration` | what the papers on the methods that generate networks, and on the models they sample, share; their catalog |
-| Hub of theory | `lean4-netsci-<area>` | `NetSci<Area>` | what the papers of one kind of general result share; their catalog |
+| Hub of theory | [lean4-netsci-graph-theory](https://github.com/formal-network-science/lean4-netsci-graph-theory) | `NetSciGraphTheory` | what the papers on graph theory: the structure of graphs, connectivity and cuts, degree sequences and the counting of graphs share; their catalog |
+| Hub of theory | [lean4-netsci-random-graphs](https://github.com/formal-network-science/lean4-netsci-random-graphs) | `NetSciRandomGraphs` | what the papers on random graphs: the probability of random graph models, their thresholds, the giant component and graph limits share; their catalog |
+| Hub of theory | [lean4-netsci-spectral](https://github.com/formal-network-science/lean4-netsci-spectral) | `NetSciSpectral` | what the papers on spectral graph theory: the spectra of graphs and of their operators, Cheeger inequalities and expansion share; their catalog |
+| Hub of theory | [lean4-netsci-statistics](https://github.com/formal-network-science/lean4-netsci-statistics) | `NetSciStatistics` | what the papers on the statistics of networks: identifiability, consistency, detectability thresholds and minimax rates for network models in general share; their catalog |
 | Library under one hub or several | `lean4-netsci-<family>` | `<Family>` (Section 2) | what only the papers of one family of methods share |
 | Paper | `lean4-<id>` | `<Root>` (Section 3) | one paper of a hub's catalog, or several on one topic (Section 2), as lean4-sbm holds the papers on the stochastic block model |
 
 The hubs under the root are of two kinds: hubs of methods, one for each task that methods perform on
 networks (detecting communities, generating networks), and hubs of theory, one for each kind of
-general result (graph theory, for instance). A paper is in the hub of the method it is about, with
+general result (graph theory, random graphs, spectral graph theory, the statistics of networks). A paper is in the hub of the method it is about, with
 the theory of that method (the consistency of a community detection method is with community
 detection); a general result that serves several methods (the structure of a class of graphs, the
 degree distribution of a random graph model) is in the hub of theory of its kind. A model that is

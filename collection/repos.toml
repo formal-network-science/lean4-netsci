@@ -24,6 +24,10 @@ mathlib = "v4.37.0-rc1"
 NetworkScience = "bd5e5c2baecf29c00ca4c148df9d35da51073fdf"            # lean4-netsci 0.1.0
 NetSciCommunityDetection = "9eaa2b659a9c4f3b9b495407cc52656a9696b811"  # lean4-netsci-community-detection 0.1.0
 NetSciNetworkGeneration = "5b2412b68afe3872904a450ca6173c4343ece794"   # lean4-netsci-network-generation 0.1.0
+NetSciGraphTheory = "3ebb89cf5b08eacfdf4c49139fd34b588b8504b6"         # lean4-netsci-graph-theory 0.1.0
+NetSciRandomGraphs = "e956a064e3a09b4487398e4d4e7d675e1093deef"        # lean4-netsci-random-graphs 0.1.0
+NetSciSpectral = "e8f1b8ce4749b38267c4d21dae53eee637708b90"            # lean4-netsci-spectral 0.1.0
+NetSciStatistics = "f9df33a138dd6abc6b92c1e0be70725966564bd6"          # lean4-netsci-statistics 0.1.0
 
 # role: root | hub | library (with a library and no catalog, under one hub or several) | paper |
 #   background (a formalized paper outside every catalog) | tool
@@ -71,6 +75,54 @@ lean = "v4.37.0-rc1"
 require = "always"
 title = "Network generation"
 summary = "What the papers on generating networks share and the root library does not hold: nothing yet. Its catalog is for the papers on the models that generate networks, the algorithms that sample them, and the properties of the networks they generate"
+
+[[repo]]
+name = "lean4-netsci-graph-theory"
+role = "hub"
+parents = ["lean4-netsci"]
+kind = "theory"
+package = "NetSciGraphTheory"
+url = "https://github.com/formal-network-science/lean4-netsci-graph-theory"
+lean = "v4.37.0-rc1"
+require = "always"
+title = "Graph theory"
+summary = "What the papers on graph theory share and the root library does not hold: nothing yet. Its catalog is for the papers on the structure of graphs and of classes of graphs, connectivity and cuts, degree sequences and their realizations, and the counting of graphs"
+
+[[repo]]
+name = "lean4-netsci-random-graphs"
+role = "hub"
+parents = ["lean4-netsci"]
+kind = "theory"
+package = "NetSciRandomGraphs"
+url = "https://github.com/formal-network-science/lean4-netsci-random-graphs"
+lean = "v4.37.0-rc1"
+require = "always"
+title = "Random graphs"
+summary = "What the papers on random graphs share and the root library does not hold: nothing yet. Its catalog is for the papers on the probability of random graph models, their thresholds and phase transitions, the giant component, degree distributions and distances, and graph limits"
+
+[[repo]]
+name = "lean4-netsci-spectral"
+role = "hub"
+parents = ["lean4-netsci"]
+kind = "theory"
+package = "NetSciSpectral"
+url = "https://github.com/formal-network-science/lean4-netsci-spectral"
+lean = "v4.37.0-rc1"
+require = "always"
+title = "Spectral graph theory"
+summary = "What the papers on spectral graph theory share and the root library does not hold: nothing yet. Its catalog is for the papers on the spectra of the adjacency matrix and of Laplacians, Cheeger inequalities and expansion, and the non-backtracking and Bethe Hessian operators"
+
+[[repo]]
+name = "lean4-netsci-statistics"
+role = "hub"
+parents = ["lean4-netsci"]
+kind = "theory"
+package = "NetSciStatistics"
+url = "https://github.com/formal-network-science/lean4-netsci-statistics"
+lean = "v4.37.0-rc1"
+require = "always"
+title = "The statistics of networks"
+summary = "What the papers on the statistics of networks share and the root library does not hold: nothing yet. Its catalog is for the papers on the identifiability of network models, the consistency of their estimators, detectability thresholds and minimax rates"
 
 [[repo]]
 name = "formalize-math-paper"
