@@ -15,7 +15,7 @@ name = "Simple graphs on a finite set of vertices and their partitions into bloc
 status = "partial"
 home = "lean4-netsci"
 where = "Mathlib: SimpleGraph, SimpleGraph.degree, SimpleGraph.induce, Finpartition; degree sequences and the counts of edges between blocks are missing"
-needed_by = ["lean4-netsci-community-detection: 1-6"]
+needed_by = ["lean4-netsci-community-detection: 1-13", "lean4-netsci-network-generation: 3-5", "lean4-netsci-graph-theory: 1, 4", "lean4-netsci-statistics: 1, 2, 5-9"]
 
 [[foundation]]
 id = "multigraphs"
@@ -23,7 +23,7 @@ name = "Multigraphs with self-loops and parallel edges on a finite set of vertic
 status = "partial"
 home = "lean4-netsci"
 where = "Mathlib: Graph, with edges named and their ends; adjacency counts and pairings of half-edges are missing"
-needed_by = ["lean4-netsci-community-detection: 1, 2, 4"]
+needed_by = ["lean4-netsci-community-detection: 9, 12", "lean4-netsci-network-generation: 2, 3", "lean4-netsci-random-graphs: 2"]
 
 [[foundation]]
 id = "graph-counts"
@@ -31,7 +31,7 @@ name = "The number of simple graphs and of multigraphs with a given degree seque
 status = "missing"
 home = "lean4-netsci"
 where = "-"
-needed_by = ["lean4-netsci-community-detection: 1, 2, 4, 5"]
+needed_by = ["lean4-netsci-community-detection: 5, 9, 12", "lean4-netsci-network-generation: 2, 3", "lean4-netsci-graph-theory: 1", "lean4-netsci-random-graphs: 2"]
 
 [[foundation]]
 id = "finite-distributions"
@@ -39,7 +39,7 @@ name = "Probability distributions on finite sets of graphs and partitions: likel
 status = "partial"
 home = "lean4-netsci"
 where = "Mathlib: PMF, Real.negMulLog and the Kullback–Leibler divergence (InformationTheory.klDiv); the entropy of a finite distribution, description lengths and the comparison of models are missing"
-needed_by = ["lean4-netsci-community-detection: 1-5"]
+needed_by = ["lean4-netsci-community-detection: 1, 4, 5, 9, 10, 12, 13", "lean4-netsci-statistics: 3, 4, 6, 7"]
 
 [[foundation]]
 id = "markov-chains"
@@ -47,7 +47,7 @@ name = "Markov chains on finite sets of graphs and partitions: irreducibility, d
 status = "partial"
 home = "lean4-netsci"
 where = "Mathlib: Markov kernels and their invariant measures (ProbabilityTheory.Kernel.Invariant); detailed balance, irreducibility and the samplers are missing"
-needed_by = ["lean4-netsci-community-detection: 3-5"]
+needed_by = ["lean4-netsci-community-detection: 4, 13", "lean4-netsci-network-generation: 2, 3", "lean4-netsci-statistics: 4, 7"]
 
 [[foundation]]
 id = "cluster-connectivity"
@@ -55,4 +55,4 @@ name = "The connectivity of a cluster: the subgraph it induces, its connected co
 status = "partial"
 home = "lean4-netsci"
 where = "Mathlib: SimpleGraph.Connected, connected components, SimpleGraph.IsEdgeConnected; minimum cuts and the thresholds of well-connectedness are missing"
-needed_by = ["lean4-netsci-community-detection: 6"]
+needed_by = ["lean4-netsci-community-detection: 2, 6, 11", "lean4-netsci-graph-theory: 2, 4"]

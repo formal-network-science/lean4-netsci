@@ -33,21 +33,23 @@ repositories below it share:
 | Hub of theory | [lean4-netsci-graph-theory](https://github.com/formal-network-science/lean4-netsci-graph-theory) | `NetSciGraphTheory` | what the papers on graph theory: the structure of graphs, connectivity and cuts, degree sequences and the counting of graphs share; their catalog |
 | Hub of theory | [lean4-netsci-random-graphs](https://github.com/formal-network-science/lean4-netsci-random-graphs) | `NetSciRandomGraphs` | what the papers on random graphs: the probability of random graph models, their thresholds, the giant component and graph limits share; their catalog |
 | Hub of theory | [lean4-netsci-spectral](https://github.com/formal-network-science/lean4-netsci-spectral) | `NetSciSpectral` | what the papers on spectral graph theory: the spectra of graphs and of their operators, Cheeger inequalities and expansion share; their catalog |
-| Hub of theory | [lean4-netsci-statistics](https://github.com/formal-network-science/lean4-netsci-statistics) | `NetSciStatistics` | what the papers on the statistics of networks: identifiability, consistency, detectability thresholds and minimax rates for network models in general share; their catalog |
+| Hub of theory | [lean4-netsci-statistics](https://github.com/formal-network-science/lean4-netsci-statistics) | `NetSciStatistics` | what the papers on the statistics of networks: identifiability, consistency, detectability thresholds and minimax rates of network models share; their catalog |
 | Library under one hub or several | `lean4-netsci-<family>` | `<Family>` (Section 2) | what only the papers of one family of methods share |
-| Paper | `lean4-<id>` | `<Root>` (Section 3) | one paper of a hub's catalog, or several on one topic (Section 2), as lean4-sbm holds the papers on the stochastic block model |
+| Paper | `lean4-<id>` | `<Root>` (Section 3) | one paper of a hub's catalog, or several on one topic (Section 2), as lean4-sbm holds the papers on the stochastic block model of graph-tool |
 
 The hubs under the root are of two kinds: hubs of methods, one for each task that methods perform on
 networks (detecting communities, generating networks), and hubs of theory, one for each kind of
-general result (graph theory, random graphs, spectral graph theory, the statistics of networks). A paper is in the hub of the method it is about, with
-the theory of that method (the consistency of a community detection method is with community
-detection); a general result that serves several methods (the structure of a class of graphs, the
-degree distribution of a random graph model) is in the hub of theory of its kind. A model that is
-fitted to networks to infer their communities is with community detection, the generation of
-networks from it included: the papers on the stochastic block model are in the catalog of
-lean4-netsci-community-detection, and share the repository lean4-sbm. The registry gives each hub
-under the root its `kind`, `method` or `theory`; a sub-hub is of its hub's kind, and a library
-states none. Each paper has one entry in all the catalogs, whichever hubs use its results.
+general result (graph theory, random graphs, spectral graph theory, the statistics of networks). A
+paper whose contribution is a method is in the hub of the task it serves, with the method's
+objective, the limits of that objective (the resolution limit of modularity) and the algorithms that
+compute it. A paper whose contribution is a theorem of the kind of a hub of theory is in that hub,
+also when it is about one model: the detectability thresholds, the consistency and the rates of
+recovery of the stochastic block model are in the statistics of networks, and the modularity of the
+graphs that ABCD generates is in random graphs. The stochastic block model as a method of inference
+is in community detection, where the papers on graph-tool's framework share the repository
+lean4-sbm; the generators built on it (EC-SBM, RECCS) are in network generation. The registry gives
+each hub under the root its `kind`, `method` or `theory`; a sub-hub is of its hub's kind, and a
+library states none. Each paper has one entry in all the catalogs, whichever hubs use its results.
 
 A hub may have sub-hubs: hubs under it, each with its catalog, for a part of its field whose papers
 share more than the rest of the field does. A library is a repository with a library and no
@@ -95,7 +97,7 @@ What may require what:
 - **Root** `<Root>`, the catalog's `root`: the Lake package, and the directory that holds the
   repository's code. It is the method's name when the paper names one (`Louvain`), otherwise first
   author and year (`Newman2004`), with the id's keyword when there is one (`Newman2004Modularity`).
-  The names of the papers that share a repository follow the same rules (`EcSbm`, `Karrer2011` and
+  The names of the papers that share a repository follow the same rules (`Wcc`, `Karrer2011` and
   `Peixoto2014Hierarchical` in lean4-sbm). The root follows the id: a repository whose id changes takes the root of
   its new id, and its code, its namespaces and its Palomar submission follow. Only the entries of
   one repository share a root. A hub's package names its library (`NetSciCommunityDetection`).
