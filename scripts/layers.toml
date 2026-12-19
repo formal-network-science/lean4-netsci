@@ -1,0 +1,9 @@
+# The areas of the library and what each may import. `scripts/check_layers.py` checks every import of
+# NetworkScience/ against this file, and that the areas form no cycle, so that each area could become
+# a Lake package of its own. Imports of Mathlib are not listed: every area may use them. An area is
+# added here with its first module, with the areas it may import.
+
+# The root module, which imports every module.
+[units.Root]
+paths = ["NetworkScience.lean"]
+imports = []

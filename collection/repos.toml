@@ -1,0 +1,80 @@
+# The registry of the collection: the repositories, as a graph, and the versions they all share.
+#
+# The root, lean4-netsci, holds the library that every repository shares. Each hub holds the
+# library of what its papers share, and the catalog of its papers (catalog/papers.toml in the hub).
+# The root and the hubs form a tree: a hub's parent is the root or the hub above it, of which it is a
+# sub-hub; a repository requires the libraries of the root and of every hub above it. A library is a
+# repository with a library and no catalog, for what only the papers of one family of methods share:
+# it is under the hub of those papers, or under each hub that has some, and those papers name it in
+# `uses`, and require it.
+# A paper's repository is listed in its hub's catalog; it is listed here too only when it needs a
+# note (it is off the train, or has generic module roots). A definition or result goes to the lowest
+# node above every repository that uses it (docs/CONVENTIONS.md, Section 4).
+#
+# scripts/status.py renders the README's tables from this file and compares it with the
+# repositories on disk; scripts/new_paper.py reads [train].
+
+# The release that every repository is on, and the commit of each library of the collection that the
+# repositories below it require. Move the train deliberately, root first (docs/WORKFLOW.md, Section 7).
+[train]
+lean = "leanprover/lean4:v4.37.0-rc1"
+mathlib = "v4.37.0-rc1"
+
+[train.pins]
+NetworkScience = "@PIN_ROOT@"            # lean4-netsci 0.1.0
+NetSciCommunityDetection = "@PIN_CD@"  # lean4-netsci-community-detection 0.1.0
+NetSciNetworkGeneration = "@PIN_NG@"   # lean4-netsci-network-generation 0.1.0
+
+# role: root | hub | library (with a library and no catalog, under one hub or several) | paper |
+#   background (a formalized paper outside every catalog) | tool
+# parents: the nodes right above it. A hub has one: the root, or the hub it is a sub-hub of. A
+#   library has the hub of its family's papers, or each hub that has papers of its family, none
+#   above another. A paper listed here has its hub. `parent = "<name>"` is read as
+#   `parents = ["<name>"]`; an entry gives one or the other
+# families: for a library, the families of the catalogs whose papers it serves, as in
+#   collection/foundations.toml ("lean4-netsci-community-detection: 1, 3"); optional
+# kind: for a hub under the root, "inference" (the papers on inferring one structure of a network,
+#   with the theory of each method) or "theory" (the papers of one kind of general result);
+#   docs/CONVENTIONS.md, Section 1. A sub-hub and a library state none
+# require: whether new repositories may require it: "always", "when-needed", or "no" (see `note`)
+
+[[repo]]
+name = "lean4-netsci"
+role = "root"
+package = "NetworkScience"
+url = "https://github.com/formal-network-science/lean4-netsci"
+lean = "v4.37.0-rc1"
+require = "always"
+title = "Network science"
+summary = "General network science, which every repository shares: nothing yet. Its foundations list what the papers of the hubs need first: simple graphs and their partitions into blocks, degrees and the counts of edges between blocks, the graphs and multigraphs with given degrees and block counts, and distributions and Markov chains on finite sets of graphs and partitions"
+
+[[repo]]
+name = "lean4-netsci-community-detection"
+role = "hub"
+parents = ["lean4-netsci"]
+kind = "inference"
+package = "NetSciCommunityDetection"
+url = "https://github.com/formal-network-science/lean4-netsci-community-detection"
+lean = "v4.37.0-rc1"
+require = "always"
+title = "Community detection"
+summary = "What the papers on inferring the communities of a network share and the root library does not hold: nothing yet. Its catalog has the papers on the stochastic block model on simple graphs, which share the repository lean4-sbm: its models and their exact likelihoods, Bayesian inference and description length, the nested model, the algorithms that optimize and sample its posterior, the generation of networks from it, its quality of fit, and the connectivity of the communities it finds"
+
+[[repo]]
+name = "lean4-netsci-network-generation"
+role = "hub"
+parents = ["lean4-netsci"]
+kind = "theory"
+package = "NetSciNetworkGeneration"
+url = "https://github.com/formal-network-science/lean4-netsci-network-generation"
+lean = "v4.37.0-rc1"
+require = "always"
+title = "Network generation"
+summary = "What the papers on generating networks share and the root library does not hold: nothing yet. Its catalog is for the papers on the models that generate networks, the algorithms that sample them, and the properties of the networks they generate"
+
+[[repo]]
+name = "formalize-math-paper"
+role = "tool"
+url = "https://github.com/vltanh/formalize-math-paper"
+require = "no"
+summary = "The procedure that formalizes each paper"

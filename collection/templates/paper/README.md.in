@@ -1,0 +1,22 @@
+# {{cite}}, in Lean
+
+A Lean 4 formalization, in progress, of {{authors}} ({{year}}), "{{title}}", <{{url}}>.
+
+This paper belongs to the hub [{{hub}}]({{hub_url}}) ({{hub_title}}), in the collection rooted at
+[lean4-netsci](https://github.com/formal-network-science/lean4-netsci).
+
+This page is rewritten when the formalization is done.
+
+## Building
+
+```sh
+lake exe cache get
+lake build
+```
+
+Lean and Mathlib `{{mathlib}}` ([`lean-toolchain`](lean-toolchain),
+[`lake-manifest.json`](lake-manifest.json)).
+
+## License
+
+Apache-2.0: [LICENSE](LICENSE).

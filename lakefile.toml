@@ -1,0 +1,19 @@
+name = "NetworkScience"
+version = "0.1.0"
+keywords = ["math", "network-science"]
+description = "The shared library of the Lean formalizations of network science: what the papers of several hubs use, or what textbooks state"
+defaultTargets = ["NetworkScience"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "NetworkScience"
+globs = ["NetworkScience.*"]
