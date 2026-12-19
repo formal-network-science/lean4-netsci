@@ -461,7 +461,7 @@ def block_tree(c: col.Collection) -> str:
         elif r['role'] == 'library':
             node = f'library under {joined(col.parents_of(r))}: {r.get("title", "")}'
         elif c.depth(r) == 0:
-            node = f'hub of {c.kind(r)}: {r.get("title", "")}'
+            node = f'hub of {col.HUB_KIND_NAMES.get(c.kind(r), c.kind(r))}: {r.get("title", "")}'
         else:
             node = f'sub-hub of {next(iter(col.parents_of(r)), "")}: {r.get("title", "")}'
         rows.append(f'| {cell(node)} | [{r["name"]}]({r["url"]}) | `{r["package"]}` | {cell(r.get("summary", ""))} |')

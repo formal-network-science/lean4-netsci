@@ -38,7 +38,8 @@ STATUSES = ('formalized', 'in-progress', 'partial', 'todo')
 KINDS = ('theory', 'theory+algorithm', 'method', 'empirical', 'method+empirical', 'theory+empirical',
          'theory+method', 'survey')
 ROLES = ('root', 'hub', 'library', 'paper', 'background', 'tool')
-HUB_KINDS = ('inference', 'theory')   # of a hub under the root (docs/CONVENTIONS.md, Section 1)
+HUB_KINDS = ('method', 'theory')   # of a hub under the root (docs/CONVENTIONS.md, Section 1)
+HUB_KIND_NAMES = {'method': 'methods', 'theory': 'theory'}   # a hub of methods, a hub of theory
 # Generic module roots that older repositories use and that no new repository may use: Lean module
 # names are global, and the repositories of the collection import one another.
 RESERVED_ROOTS = {'Basic', 'External', 'Challenge', 'Solution', 'MainResults', 'Main', 'Defs'}
@@ -283,7 +284,7 @@ class Collection:
         return (hubs | libs | papers) - {name}
 
     def kind(self, hub: dict) -> str:
-        """"inference" or "theory": the kind of the hub under the root that `hub` is, or is under."""
+        """"method" or "theory": the kind of the hub under the root that `hub` is, or is under."""
         return (self.hubs_above(hub['name'])[0] if self.hubs_above(hub['name']) else hub).get('kind', '')
 
     def depth(self, hub: dict) -> int:

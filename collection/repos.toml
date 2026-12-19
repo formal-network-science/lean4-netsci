@@ -33,8 +33,8 @@ NetSciNetworkGeneration = "5b2412b68afe3872904a450ca6173c4343ece794"   # lean4-n
 #   `parents = ["<name>"]`; an entry gives one or the other
 # families: for a library, the families of the catalogs whose papers it serves, as in
 #   collection/foundations.toml ("lean4-netsci-community-detection: 1, 3"); optional
-# kind: for a hub under the root, "inference" (the papers on inferring one structure of a network,
-#   with the theory of each method) or "theory" (the papers of one kind of general result);
+# kind: for a hub under the root, "method" (the papers on the methods of one task on networks, with
+#   the theory of each method) or "theory" (the papers of one kind of general result);
 #   docs/CONVENTIONS.md, Section 1. A sub-hub and a library state none
 # require: whether new repositories may require it: "always", "when-needed", or "no" (see `note`)
 
@@ -52,7 +52,7 @@ summary = "General network science, which every repository shares: nothing yet. 
 name = "lean4-netsci-community-detection"
 role = "hub"
 parents = ["lean4-netsci"]
-kind = "inference"
+kind = "method"
 package = "NetSciCommunityDetection"
 url = "https://github.com/formal-network-science/lean4-netsci-community-detection"
 lean = "v4.37.0-rc1"
@@ -64,7 +64,7 @@ summary = "What the papers on inferring the communities of a network share and t
 name = "lean4-netsci-network-generation"
 role = "hub"
 parents = ["lean4-netsci"]
-kind = "theory"
+kind = "method"
 package = "NetSciNetworkGeneration"
 url = "https://github.com/formal-network-science/lean4-netsci-network-generation"
 lean = "v4.37.0-rc1"

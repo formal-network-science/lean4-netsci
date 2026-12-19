@@ -20,9 +20,9 @@ Each node holds a library of what the repositories below it share: this one, wha
 shares; each hub, what its papers share; a library, what only the papers of one family of methods
 share. A repository requires the libraries of the root and of its hub, and those it uses. A
 definition or result goes to the lowest node above every repository that uses it. The hubs under the
-root are of two kinds: hubs of inference, one for each structure that is inferred from a network
-(its communities), and hubs of theory, one for each kind of general result (the generation of
-networks); a paper is with its method, unless its result is general
+root are of two kinds: hubs of methods, one for each task that methods perform on networks
+(detecting communities, generating networks), and hubs of theory, one for each kind of general
+result; a paper is with its method, unless its result is general
 ([conventions](docs/CONVENTIONS.md), Section 1). The papers on the stochastic block model, on
 inferring communities with it and on generating networks from it, share the repository lean4-sbm,
 in the catalog of community detection. The site
@@ -49,8 +49,8 @@ flowchart TD
 | Node | Repository | Its library | Holds |
 | --- | --- | --- | --- |
 | root | [lean4-netsci](https://github.com/formal-network-science/lean4-netsci) | `NetworkScience` | General network science, which every repository shares: nothing yet. Its foundations list what the papers of the hubs need first: simple graphs and their partitions into blocks, degrees and the counts of edges between blocks, the graphs and multigraphs with given degrees and block counts, and distributions and Markov chains on finite sets of graphs and partitions |
-| hub of inference: Community detection | [lean4-netsci-community-detection](https://github.com/formal-network-science/lean4-netsci-community-detection) | `NetSciCommunityDetection` | What the papers on inferring the communities of a network share and the root library does not hold: nothing yet. Its catalog has the papers on the stochastic block model on simple graphs, which share the repository lean4-sbm: its models and their exact likelihoods, Bayesian inference and description length, the nested model, the algorithms that optimize and sample its posterior, the generation of networks from it, its quality of fit, and the connectivity of the communities it finds |
-| hub of theory: Network generation | [lean4-netsci-network-generation](https://github.com/formal-network-science/lean4-netsci-network-generation) | `NetSciNetworkGeneration` | What the papers on generating networks share and the root library does not hold: nothing yet. Its catalog is for the papers on the models that generate networks, the algorithms that sample them, and the properties of the networks they generate |
+| hub of methods: Community detection | [lean4-netsci-community-detection](https://github.com/formal-network-science/lean4-netsci-community-detection) | `NetSciCommunityDetection` | What the papers on inferring the communities of a network share and the root library does not hold: nothing yet. Its catalog has the papers on the stochastic block model on simple graphs, which share the repository lean4-sbm: its models and their exact likelihoods, Bayesian inference and description length, the nested model, the algorithms that optimize and sample its posterior, the generation of networks from it, its quality of fit, and the connectivity of the communities it finds |
+| hub of methods: Network generation | [lean4-netsci-network-generation](https://github.com/formal-network-science/lean4-netsci-network-generation) | `NetSciNetworkGeneration` | What the papers on generating networks share and the root library does not hold: nothing yet. Its catalog is for the papers on the models that generate networks, the algorithms that sample them, and the properties of the networks they generate |
 
 <!-- END collection:tree -->
 

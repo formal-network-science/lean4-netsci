@@ -28,22 +28,22 @@ repositories below it share:
 | Node | Repository | Library | Holds |
 | --- | --- | --- | --- |
 | Root | [lean4-netsci](https://github.com/formal-network-science/lean4-netsci) | `NetworkScience` | general network science, which every repository shares, and the mathematics it needs; also the registry, the foundations, these conventions, the workflow and the tools |
-| Hub of inference | [lean4-netsci-community-detection](https://github.com/formal-network-science/lean4-netsci-community-detection) | `NetSciCommunityDetection` | what the papers on inferring the communities of a network share; their catalog |
-| Hub of theory | [lean4-netsci-network-generation](https://github.com/formal-network-science/lean4-netsci-network-generation) | `NetSciNetworkGeneration` | what the papers on the models that generate networks, and the algorithms that sample them, share; their catalog |
+| Hub of methods | [lean4-netsci-community-detection](https://github.com/formal-network-science/lean4-netsci-community-detection) | `NetSciCommunityDetection` | what the papers on the methods that detect the communities of a network share; their catalog |
+| Hub of methods | [lean4-netsci-network-generation](https://github.com/formal-network-science/lean4-netsci-network-generation) | `NetSciNetworkGeneration` | what the papers on the methods that generate networks, and on the models they sample, share; their catalog |
+| Hub of theory | `lean4-netsci-<area>` | `NetSci<Area>` | what the papers of one kind of general result share; their catalog |
 | Library under one hub or several | `lean4-netsci-<family>` | `<Family>` (Section 2) | what only the papers of one family of methods share |
 | Paper | `lean4-<id>` | `<Root>` (Section 3) | one paper of a hub's catalog, or several on one topic (Section 2), as lean4-sbm holds the papers on the stochastic block model |
 
-The hubs under the root are of two kinds: hubs of inference, one for each structure that is
-inferred from a network (its communities), and hubs of theory, each for a kind of result: network
-generation, for the models that generate networks, the algorithms that sample them and the
-properties of what they generate. A paper is in the hub of the method it is about, with the theory
-of that method (the consistency of a community detection method is with community detection); a
-general result that serves several methods (the degree distribution of a random graph model, the
-mixing time of a sampler of graphs with given degrees) is in the hub of theory of its kind. A model
-that is fitted to networks to infer their communities is with community detection, the generation
-of networks from it included: the papers on the stochastic block model are in the catalog of
+The hubs under the root are of two kinds: hubs of methods, one for each task that methods perform on
+networks (detecting communities, generating networks), and hubs of theory, one for each kind of
+general result (graph theory, for instance). A paper is in the hub of the method it is about, with
+the theory of that method (the consistency of a community detection method is with community
+detection); a general result that serves several methods (the structure of a class of graphs, the
+degree distribution of a random graph model) is in the hub of theory of its kind. A model that is
+fitted to networks to infer their communities is with community detection, the generation of
+networks from it included: the papers on the stochastic block model are in the catalog of
 lean4-netsci-community-detection, and share the repository lean4-sbm. The registry gives each hub
-under the root its `kind`, `inference` or `theory`; a sub-hub is of its hub's kind, and a library
+under the root its `kind`, `method` or `theory`; a sub-hub is of its hub's kind, and a library
 states none. Each paper has one entry in all the catalogs, whichever hubs use its results.
 
 A hub may have sub-hubs: hubs under it, each with its catalog, for a part of its field whose papers
@@ -343,7 +343,7 @@ is pushed. Each paper is a Palomar submission of its own.
 
 A repository's description on GitHub has one of these forms, with no count of anything:
 
-- a hub: `<its title> in Lean 4: a hub of <inference or theory>, with its shared library <Package>
+- a hub: `<its title> in Lean 4: a hub of <methods or theory>, with its shared library <Package>
   and its catalog of papers` (a sub-hub: `a sub-hub of <its hub>`);
 - a library under one hub: `<its title> in Lean 4: a library under <its hub>, <Package>, for what
   only some of its papers share`; under several hubs: `<its title> in Lean 4: a library under <its
