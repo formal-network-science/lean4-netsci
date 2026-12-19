@@ -21,9 +21,9 @@ lean = "leanprover/lean4:v4.37.0-rc1"
 mathlib = "v4.37.0-rc1"
 
 [train.pins]
-NetworkScience = "@PIN_ROOT@"            # lean4-netsci 0.1.0
-NetSciCommunityDetection = "@PIN_CD@"  # lean4-netsci-community-detection 0.1.0
-NetSciNetworkGeneration = "@PIN_NG@"   # lean4-netsci-network-generation 0.1.0
+NetworkScience = "bd5e5c2baecf29c00ca4c148df9d35da51073fdf"            # lean4-netsci 0.1.0
+NetSciCommunityDetection = "9eaa2b659a9c4f3b9b495407cc52656a9696b811"  # lean4-netsci-community-detection 0.1.0
+NetSciNetworkGeneration = "5b2412b68afe3872904a450ca6173c4343ece794"   # lean4-netsci-network-generation 0.1.0
 
 # role: root | hub | library (with a library and no catalog, under one hub or several) | paper |
 #   background (a formalized paper outside every catalog) | tool

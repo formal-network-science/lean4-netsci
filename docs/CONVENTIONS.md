@@ -90,9 +90,10 @@ What may require what:
   (`repo = "lean4-sbm"`) and share its root, named after the topic (`Sbm`), and each paper has a
   name of its own (`paper`; at most one of them leaves it to its default, the root).
 - **Root** `<Root>`, the catalog's `root`: the Lake package, and the directory that holds the
-  repository's code. It is the method's name when the paper names one (`Louvain`, `EcSbm`),
-  otherwise first author and year (`Karrer2011`), with the id's keyword when there is one
-  (`Peixoto2014Hierarchical`). The root follows the id: a repository whose id changes takes the root of
+  repository's code. It is the method's name when the paper names one (`Louvain`), otherwise first
+  author and year (`Newman2004`), with the id's keyword when there is one (`Newman2004Modularity`).
+  The names of the papers that share a repository follow the same rules (`EcSbm`, `Karrer2011` and
+  `Peixoto2014Hierarchical` in lean4-sbm). The root follows the id: a repository whose id changes takes the root of
   its new id, and its code, its namespaces and its Palomar submission follow. Only the entries of
   one repository share a root. A hub's package names its library (`NetSciCommunityDetection`).
 - **Library.** A library's repository is `lean4-netsci-<family>`, after the family it serves
