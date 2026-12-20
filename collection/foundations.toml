@@ -30,7 +30,7 @@ id = "graph-counts"
 name = "The number of simple graphs and of multigraphs with a given degree sequence and given counts of edges between blocks, its bounds and asymptotics, and the realizability of degree sequences (Erdős–Gallai)"
 status = "partial"
 home = "lean4-netsci"
-where = "lean4-sbm (Peixoto 2012): the numbers of simple graphs, directed graphs and multigraphs with given block counts; bounds, asymptotics and the realizability of degree sequences are missing"
+where = "NetworkScience.Count: the numbers of simple graphs, multigraphs, digraphs with and without self-loops, directed multigraphs and configurations of half-edges with given block counts (Peixoto 2012); the counts with a given degree sequence, bounds, asymptotics and the realizability of degree sequences are missing"
 needed_by = ["lean4-netsci-community-detection: 5, 9, 12", "lean4-netsci-network-generation: 2, 3", "lean4-netsci-graph-theory: 1", "lean4-netsci-random-graphs: 2"]
 
 [[foundation]]
