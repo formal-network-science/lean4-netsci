@@ -1,5 +1,12 @@
 module
 
+public import NetworkScience.Count.Basic
+public import NetworkScience.Count.Configurations
+public import NetworkScience.Count.Directed
+public import NetworkScience.Count.Multigraphs
+public import NetworkScience.Count.SimpleGraphs
+public import NetworkScience.ForMathlib.Algebra.BigOperators.Sym2
+public import NetworkScience.ForMathlib.Combinatorics.ClassCount
 public import NetworkScience.ForMathlib.Combinatorics.Pairing
 public import NetworkScience.Multigraph.Basic
 public import NetworkScience.Multigraph.Blocks
@@ -23,5 +30,11 @@ mathematics of `NetworkScience/ForMathlib/`, which imports only Mathlib.
 * `NetworkScience.Multigraph`: multigraphs with parallel edges and self-loops, their adjacency
   counts and degrees, their block counts and their quotients by a partition, directed multigraphs,
   and the multigraphs of the configuration model, made by pairing half-edges.
+* `NetworkScience.Count`: the numbers of simple graphs, multigraphs, directed graphs and
+  configurations of half-edges with given block counts (Peixoto 2012).
 * `NetworkScience.ForMathlib.Combinatorics.Pairing`: the pairings of a finite set, counted by the
-  classes of their pairs. -/
+  classes of their pairs.
+* `NetworkScience.ForMathlib.Combinatorics.ClassCount`: the subsets and multisets of a finite set
+  with given numbers of elements in each class.
+* `NetworkScience.ForMathlib.Algebra.BigOperators.Sym2`: a product over the unordered pairs of a
+  linearly ordered finite type. -/

@@ -5,6 +5,13 @@ public meta import Lean.Elab.Command
 -- check (the module system hides them from a plain `import`). Generate the lines with
 --   (echo NetworkScience.lean; find NetworkScience -name '*.lean') | sort | sed 's/\.lean$//; s#/#.#g; s/^/import all /'
 import all NetworkScience
+import all NetworkScience.Count.Basic
+import all NetworkScience.Count.Configurations
+import all NetworkScience.Count.Directed
+import all NetworkScience.Count.Multigraphs
+import all NetworkScience.Count.SimpleGraphs
+import all NetworkScience.ForMathlib.Algebra.BigOperators.Sym2
+import all NetworkScience.ForMathlib.Combinatorics.ClassCount
 import all NetworkScience.ForMathlib.Combinatorics.Pairing
 import all NetworkScience.Multigraph.Basic
 import all NetworkScience.Multigraph.Blocks
@@ -44,7 +51,19 @@ meta def mainResults : List (String × Name) := [
   ("The pairings with given class-pair counts", ``Equiv.Perm.card_isPairing_classPairCount),
   ("The block counts of a configuration", ``NetworkScience.Multigraph.blockEdges_ofPairing),
   ("King's count of the configurations of a multigraph",
-    ``NetworkScience.Multigraph.card_isPairing_ofPairing_eq)]
+    ``NetworkScience.Multigraph.card_isPairing_ofPairing_eq),
+  ("The simple graphs with given block counts (Peixoto 2012, Eqs. (1)-(2))",
+    ``NetworkScience.Multigraph.card_simpleGraph_blockEdges_eq),
+  ("The multigraphs with given block counts (Peixoto 2012, Eqs. (22)-(23))",
+    ``NetworkScience.Multigraph.card_blockEdges_eq),
+  ("The digraphs with given block counts (Peixoto 2012, Eq. (8))",
+    ``NetworkScience.Multigraph.Directed.card_digraph_blockEdges_eq),
+  ("The loopless digraphs with given block counts",
+    ``NetworkScience.Multigraph.Directed.card_digraph_loopless_blockEdges_eq),
+  ("The directed multigraphs with given block counts (Peixoto 2012, Eq. (27))",
+    ``NetworkScience.Multigraph.Directed.card_blockEdges_eq),
+  ("The configurations with given block counts (Peixoto 2012, Eqs. (37)-(39))",
+    ``NetworkScience.Multigraph.card_isPairing_blockEdges_eq)]
 
 /-- Lean's standard axioms. -/
 meta def standardAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]

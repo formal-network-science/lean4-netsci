@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0
+
+Modules:
+
+- `NetworkScience.Count.Basic`, `NetworkScience.Count.SimpleGraphs`,
+  `NetworkScience.Count.Multigraphs`, `NetworkScience.Count.Directed` and
+  `NetworkScience.Count.Configurations`: the numbers of simple graphs, multigraphs, digraphs (with
+  and without self-loops), directed multigraphs and configurations of half-edges with given block
+  counts, Peixoto (2012), Eqs. (1)–(2), (8), (22)–(23), (27) and (37)–(39), from the formalization
+  of that paper, restated for `Multigraph`, `SimpleGraph`, `Digraph` and `Multigraph.Directed`.
+- `NetworkScience.ForMathlib.Combinatorics.ClassCount`: the subsets and multisets of a finite set
+  with given numbers of elements in each class, from lean4-sbm's
+  `Sbm.Common.Basic.Combinatorics.ClassCount`, with the same names.
+- `NetworkScience.ForMathlib.Algebra.BigOperators.Sym2`: `Fintype.prod_sym2_eq`, a product over the
+  unordered pairs of a linearly ordered finite type.
+
 ## 0.2.0
 
 Modules:
