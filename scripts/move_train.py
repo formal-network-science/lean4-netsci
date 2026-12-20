@@ -232,7 +232,7 @@ def main() -> None:
     if args.order:
         order(c)
         return
-    # One entry per repository: the first paper of a shared one.
+    # One entry per repository.
     papers = list({p.repo: p for p in reversed(c.papers)}.values())[::-1]
     if args.ids:
         papers = [c.paper(i) for i in args.ids]

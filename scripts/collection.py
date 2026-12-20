@@ -462,6 +462,14 @@ class Collection:
         for key in ('lean', 'mathlib', 'pins'):
             if key not in self.train:
                 errors.append(f'[train] has no {key!r}')
+        # Each paper has a repository of its own (docs/CONVENTIONS.md, Section 2).
+        held: dict[str, list[str]] = {}
+        for p in self.papers:
+            held.setdefault(p.repo, []).append(p.id)
+        for repo, ids in sorted(held.items()):
+            if len(ids) > 1:
+                errors.append(f"{repo}: the repository of several papers ({', '.join(ids)}): each paper has "
+                              'a repository of its own (docs/CONVENTIONS.md, Section 2)')
         return errors
 
 
