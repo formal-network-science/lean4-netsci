@@ -28,6 +28,7 @@ NetSciGraphTheory = "bcc2da4c0138577a195f6de7bec7565548db13ad"         # lean4-n
 NetSciRandomGraphs = "97c49fc678c4051257bf6cc888c8db531f4f8346"        # lean4-netsci-random-graphs 0.1.0
 NetSciSpectral = "11c09f37d1e43142d00d2afacf9fdba576115def"            # lean4-netsci-spectral 0.1.0
 NetSciStatistics = "dd55ba91a66d9c34f4fc7af3a04a4f5f827b556e"          # lean4-netsci-statistics 0.1.0
+NetSciSbm = "6d1a474dd9405fd4e8be9307dcc23f745046bbd3"                 # lean4-netsci-sbm 0.1.0
 
 # role: root | hub | library (with a library and no catalog, under one hub or several) | paper |
 #   background (a formalized paper outside every catalog) | tool
@@ -123,6 +124,18 @@ lean = "v4.37.0-rc1"
 require = "always"
 title = "The statistics of networks"
 summary = "What the papers on the statistics of networks share and the root library does not hold: nothing yet. Its catalog is for the papers on the identifiability of network models, detectability thresholds, the consistency of estimators, the number of communities, Bayesian consistency and posterior sampling, and exact recovery and minimax rates"
+
+[[repo]]
+name = "lean4-netsci-sbm"
+role = "library"
+parents = ["lean4-netsci-community-detection"]
+families = ["lean4-netsci-community-detection: 9, 12, 13"]
+package = "NetSciSbm"
+url = "https://github.com/formal-network-science/lean4-netsci-sbm"
+lean = "v4.37.0-rc1"
+require = "when-needed"
+title = "The stochastic block model"
+summary = "What the papers on the stochastic block model share and the libraries of the root and of their hub do not hold: nothing yet. It serves the papers on block models, degree correction and graph ensembles, on the resolution limits of the model and nested model selection, and on the algorithms of block model inference"
 
 [[repo]]
 name = "formalize-math-paper"
