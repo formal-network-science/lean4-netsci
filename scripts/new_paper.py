@@ -269,8 +269,14 @@ def seed_packages(c: col.Collection, root: str, reqs: list[dict], seed: Path, re
         if r['local'] is not None:
             entries.append(manifest_entry(r['name'], r['url'], r['rev'], inherited=True))
             vendor_local(r['name'], r['url'], r['rev'], r['local'], packages)
+    # The seed's other packages: Mathlib's own requirements, and the collection's packages that the
+    # requirements require. Another collection package of the seed is not this repository's.
+    collection = {r['package'] for r in c.repos if r.get('package')} | {q.root for q in c.papers}
+    needed = {r['name'] for r in inherited}
     for name, e in by.items():
-        if name not in direct and all(name != r['name'] for r in inherited if r['local'] is not None):
+        if name in direct or (name in collection and name not in needed):
+            continue
+        if all(name != r['name'] for r in inherited if r['local'] is not None):
             entries.append(dict(e, inherited=True))
             run(['cp', '-al', seed / '.lake' / 'packages' / name, packages / name], cwd=repo)
     manifest = {'version': m['version'], 'packagesDir': '.lake/packages', 'packages': entries,

@@ -5,6 +5,7 @@
     python3 scripts/move_train.py ID...            # move these papers' repositories
     python3 scripts/move_train.py --behind         # move every one that is behind and can move
     python3 scripts/move_train.py ... --dry-run    # print the plan and stop
+    python3 scripts/move_train.py ID --seed PATH   # hard-link the packages from another checkout
     python3 scripts/move_train.py --order          # the order in which the train moves
 
 A repository is behind when its toolchain is not the train's Lean, or its lakefile does not require
@@ -14,12 +15,15 @@ A repository on the train that does not require a formalized paper it builds on 
 moves only when named.
 
 Moving a repository writes the train's toolchain, and into its lakefile what scripts/new_paper.py
-would require today: those pins, and the formalized papers it builds on, on the train. It seeds
-.lake/packages again by hard links from its hub's checkout, which must be on the train, and writes
-the manifest; checks with `lake build --no-build` that every dependency is up to date BEFORE
-anything builds, since a rebuild would write into files that other checkouts share; builds with
---wfail; refreshes the `libraries` and the papers of the catalog in its private configuration; and
-commits the toolchain, the lakefile and the manifest. Nothing is pushed.
+would require today: those pins, and the formalized papers it builds on, on the train. The
+lakefile's other requirements (packages of its own, by path or by commit) stay, before Mathlib's,
+with their entries of the manifest. It seeds .lake/packages again by hard links from a checkout on
+the train with compiled Mathlib: its hub's, or the one `--seed` names (a hub's checkout often has
+none); writes the manifest; checks with `lake build --no-build` that every dependency is up to date
+BEFORE anything builds, since a rebuild would write into files that other checkouts share; builds,
+stopping on an error but not on a warning (a paper in progress has statements still proved by
+`sorry`); refreshes the `libraries` and the papers of the catalog in its private configuration;
+and commits the toolchain, the lakefile and the manifest. Nothing is pushed.
 
 It moves only the repositories of papers in progress, with a clean working tree. A formalized
 paper's repository moves by hand, since its audit and its Comparator run again
@@ -29,12 +33,14 @@ paper's repository moves by hand, since its audit and its Comparator run again
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import shutil
 import subprocess
 import sys
 import textwrap
 import tomllib
+from pathlib import Path
 
 import collection as col
 import new_paper as np
@@ -80,17 +86,47 @@ def state(c: col.Collection, p: col.Paper) -> tuple[str, list[dict], list[str]]:
     return 'behind', reqs, cannot
 
 
-def move(c: col.Collection, p: col.Paper, reqs: list[dict], cannot: list[str]) -> str:
+def other_requires(span: str, names: set[str]) -> list[tuple[str, str]]:
+    """The [[require]] blocks of `span` whose package is not among `names`, each with the comment
+    lines above it: the lakefile's requirements that scripts/new_paper.py does not write."""
+    kept = []
+    for chunk in span.split('\n\n'):
+        m = re.search(r'^\[\[require\]\]\nname = "([^"]+)"', chunk, re.M)
+        if m and m.group(1) not in names:
+            kept.append((m.group(1), chunk.strip('\n') + '\n'))
+    return kept
+
+
+def move(c: col.Collection, p: col.Paper, reqs: list[dict], cannot: list[str], seed=None) -> str:
     repo = p.path
     lf = repo / 'lakefile.toml'
     text = lf.read_text()
     # Every [[require]] block, from the root's comment to the end of Mathlib's, whatever its tag.
     start = text.index('# The root of the collection')
     end = re.compile(r'name = "mathlib"\n(?:[^\n\[]*\n)*?rev = "[^"]*"\n').search(text, start).end()
-    lf.write_text(text[:start] + np.requires_block(c, reqs) + text[end:])
+    kept = other_requires(text[start:end], {r['name'] for r in reqs} | {'mathlib'})
+    block = np.requires_block(c, reqs)
+    if kept:
+        mathlib = '[[require]]\nname = "mathlib"'
+        block = block.replace(mathlib, '\n'.join(b for _, b in kept) + '\n' + mathlib, 1)
+    old_manifest = json.loads((repo / 'lake-manifest.json').read_text())
+    lf.write_text(text[:start] + block + text[end:])
     (repo / 'lean-toolchain').write_text(c.train['lean'] + '\n')
+    seed = (seed or c.path(p.hub)).resolve()
+    if not (seed / '.lake' / 'packages' / 'mathlib').is_dir():
+        raise SystemExit(f'{p.repo}: {seed} has no compiled Mathlib to seed from: name a checkout on the '
+                         'train that has one with --seed (the move is left uncommitted; git checkout '
+                         'lakefile.toml lean-toolchain undoes it)')
     shutil.rmtree(repo / '.lake' / 'packages', ignore_errors=True)
-    inherited = np.seed_packages(c, p.root, reqs, c.path(p.hub).resolve(), repo)
+    inherited = np.seed_packages(c, p.root, reqs, seed, repo)
+    if kept:
+        # The manifest keeps the entries of the requirements that stay, which Lake resolves itself.
+        manifest = json.loads((repo / 'lake-manifest.json').read_text())
+        listed = {e['name'] for e in manifest['packages']}
+        names = {n for n, _ in kept}
+        manifest['packages'] = [e for e in old_manifest['packages']
+                                if e['name'] in names and e['name'] not in listed] + manifest['packages']
+        (repo / 'lake-manifest.json').write_text(np.lake_json(manifest))
     stale = [r['name'] for r in reqs + inherited
              if sh(['lake', 'build', '--no-build',
                     f'+{col.ROOT_PACKAGE}:olean' if r['local'] is None else f'@{r["name"]}'],
@@ -98,7 +134,7 @@ def move(c: col.Collection, p: col.Paper, reqs: list[dict], cannot: list[str]) -
     if stale:
         raise SystemExit(f'{p.repo}: {", ".join(stale)} not up to date in the seeded packages: stopped '
                          'before building, with the move uncommitted (build the seed\'s checkout first)')
-    if sh(['lake', 'build', '--wfail'], repo, check=False).returncode:
+    if sh(['lake', 'build'], repo, check=False).returncode:
         raise SystemExit(f'{p.repo}: the build fails on the train: the move is left uncommitted to fix '
                          'there (git checkout lakefile.toml lake-manifest.json undoes it)')
 
@@ -184,6 +220,8 @@ def main() -> None:
     ap.add_argument('ids', nargs='*', help="papers' ids in their hubs' catalogs")
     ap.add_argument('--behind', action='store_true', help='every repository that is behind and can move')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--seed', type=Path, default=None,
+                    help="a checkout on the train whose compiled packages to hard-link (default: the paper's hub)")
     ap.add_argument('--order', action='store_true',
                     help='print the order in which the train moves: the libraries, then the formalized papers')
     args = ap.parse_args()
@@ -213,7 +251,7 @@ def main() -> None:
             continue
         print(f'{p.repo:32} -> ' + ', '.join(f'{r["name"]}@{r["rev"][:7]}' for r in reqs))
         if not args.dry_run:
-            print(f'{"":32}    committed {move(c, p, reqs, cannot)}')
+            print(f'{"":32}    committed {move(c, p, reqs, cannot, args.seed)}')
 
 
 if __name__ == '__main__':
