@@ -5,6 +5,12 @@ public meta import Lean.Elab.Command
 -- check (the module system hides them from a plain `import`). Generate the lines with
 --   (echo NetworkScience.lean; find NetworkScience -name '*.lean') | sort | sed 's/\.lean$//; s#/#.#g; s/^/import all /'
 import all NetworkScience
+import all NetworkScience.ForMathlib.Combinatorics.Pairing
+import all NetworkScience.Multigraph.Basic
+import all NetworkScience.Multigraph.Blocks
+import all NetworkScience.Multigraph.Configuration
+import all NetworkScience.Multigraph.Directed
+import all NetworkScience.Partition.Basic
 
 /-!
 # Axiom audit of the library `NetworkScience`
@@ -22,7 +28,23 @@ open Lean Elab Command
 namespace NetSciAudit
 
 /-- The main theorems of the library, with a short label. -/
-meta def mainResults : List (String × Name) := []
+meta def mainResults : List (String × Name) := [
+  ("The handshake lemma", ``NetworkScience.Multigraph.sum_degree),
+  ("A multigraph from its adjacency counts", ``NetworkScience.Multigraph.adj_ofAdj),
+  ("A multigraph as the multiset of its edges", ``NetworkScience.Multigraph.equivMultiset),
+  ("The degrees of a simple graph", ``NetworkScience.Multigraph.degree_ofSimpleGraph),
+  ("The sizes of merged blocks", ``NetworkScience.blockSize_comp),
+  ("The degrees of the blocks", ``NetworkScience.Multigraph.sum_blockDegree),
+  ("The quotient's adjacency counts are the block counts",
+    ``NetworkScience.Multigraph.adj_quotient),
+  ("Taking quotients composes", ``NetworkScience.Multigraph.quotient_quotient),
+  ("The block counts of merged blocks", ``NetworkScience.Multigraph.blockEdges_comp),
+  ("Directed quotients compose", ``NetworkScience.Multigraph.Directed.quotient_quotient),
+  ("The pairings of a finite set", ``Equiv.Perm.card_isPairing),
+  ("The pairings with given class-pair counts", ``Equiv.Perm.card_isPairing_classPairCount),
+  ("The block counts of a configuration", ``NetworkScience.Multigraph.blockEdges_ofPairing),
+  ("King's count of the configurations of a multigraph",
+    ``NetworkScience.Multigraph.card_isPairing_ofPairing_eq)]
 
 /-- Lean's standard axioms. -/
 meta def standardAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]

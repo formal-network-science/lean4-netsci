@@ -112,11 +112,16 @@ release of the same name. Module paths and names that change are listed in the
 
 ## Contents
 
-The library has no modules yet. Its modules go under [`NetworkScience/`](NetworkScience), one
-directory for each area, which [`scripts/layers.toml`](scripts/layers.toml) lists with the areas it
-may import; in each directory, `Defs` has the definitions when there is such a module, and the other
-modules have the theory. The foundations below say what the papers of the hubs need, and where each
-part belongs.
+The modules are under [`NetworkScience/`](NetworkScience), one directory for each area, which
+[`scripts/layers.toml`](scripts/layers.toml) lists with the areas it may import; in each directory,
+`Defs` has the definitions when there is such a module, and the other modules have the theory. The
+foundations below say what the papers of the hubs need, and where each part belongs.
+
+| Area | Holds |
+| --- | --- |
+| [`Partition`](NetworkScience/Partition) | Partitions of the vertices into labelled blocks (`b : V → β`, empty blocks allowed), the sizes of the blocks, and the sizes of merged blocks |
+| [`Multigraph`](NetworkScience/Multigraph) | Multigraphs with parallel edges and self-loops (`Multigraph`): adjacency counts with a self-loop counted twice, degrees, the handshake lemma, the multigraph of a symmetric matrix with an even diagonal, the multiset of edges, simple graphs as multigraphs; the block counts `e_rs` and the quotient by a partition, whose quotients compose; directed multigraphs (`Multigraph.Directed`) with the same; the multigraph of a pairing of half-edges, its block counts, and King's count of the configurations of a multigraph |
+| [`ForMathlib`](NetworkScience/ForMathlib) | General mathematics in Mathlib's namespaces: the pairings of a finite set (`Equiv.Perm.IsPairing`), `(n - 1)!!` of them, and their number with given class-pair counts |
 
 ## The collection's repositories
 

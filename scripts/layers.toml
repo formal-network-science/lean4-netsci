@@ -6,4 +6,19 @@
 # The root module, which imports every module.
 [units.Root]
 paths = ["NetworkScience.lean"]
+imports = ["ForMathlib", "Partition", "Multigraph"]
+
+# General mathematics, in Mathlib's namespaces: it imports only Mathlib.
+[units.ForMathlib]
+paths = ["NetworkScience/ForMathlib"]
 imports = []
+
+# Partitions of the vertices into labelled blocks.
+[units.Partition]
+paths = ["NetworkScience/Partition"]
+imports = []
+
+# Multigraphs, directed multigraphs, their block counts and quotients, and the configuration model.
+[units.Multigraph]
+paths = ["NetworkScience/Multigraph"]
+imports = ["ForMathlib", "Partition"]
