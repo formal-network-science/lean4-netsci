@@ -1,5 +1,5 @@
 name = "NetworkScience"
-version = "0.2.0"
+version = "0.3.0"
 keywords = ["math", "network-science"]
 description = "The shared library of the Lean formalizations of network science: what the papers of several hubs use, or what textbooks state"
 defaultTargets = ["NetworkScience"]

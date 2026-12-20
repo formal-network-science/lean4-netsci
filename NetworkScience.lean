@@ -1,6 +1,10 @@
 module
 
+public import NetworkScience.ForMathlib.Algebra.BigOperators.FinPairs
 public import NetworkScience.ForMathlib.Combinatorics.Pairing
+public import NetworkScience.ForMathlib.MeasureTheory.Integral.Dirichlet
+public import NetworkScience.ForMathlib.Probability.Poisson
+public import NetworkScience.ForMathlib.Probability.PoissonSplitting
 public import NetworkScience.Multigraph.Basic
 public import NetworkScience.Multigraph.Blocks
 public import NetworkScience.Multigraph.Configuration
@@ -23,5 +27,6 @@ mathematics of `NetworkScience/ForMathlib/`, which imports only Mathlib.
 * `NetworkScience.Multigraph`: multigraphs with parallel edges and self-loops, their adjacency
   counts and degrees, their block counts and their quotients by a partition, directed multigraphs,
   and the multigraphs of the configuration model, made by pairing half-edges.
-* `NetworkScience.ForMathlib.Combinatorics.Pairing`: the pairings of a finite set, counted by the
-  classes of their pairs. -/
+* `NetworkScience.ForMathlib`: general mathematics in Mathlib's namespaces: the pairings of a
+  finite set counted by the classes of their pairs, sums over pairs of indices, the Dirichlet
+  integral and the Dirichlet law, and the Poisson distribution with its sums and its splitting. -/
