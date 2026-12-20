@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.0
+
+Modules, from lean4-sbm's `Sbm.Common.Basic`, with the same names:
+
+- `NetworkScience.ForMathlib.Algebra.BigOperators.FinPairs`: sums and products over pairs of
+  indices of `Fin n`.
+- `NetworkScience.ForMathlib.MeasureTheory.Integral.Dirichlet`: the Dirichlet integral over the
+  simplex, and the Dirichlet law `ProbabilityTheory.dirichletMeasure` with its moments.
+- `NetworkScience.ForMathlib.Probability.Poisson`: the mean of the Poisson distribution, and sums
+  of independent Poisson variables.
+- `NetworkScience.ForMathlib.Probability.PoissonSplitting`: the splitting of a Poisson number of
+  independent draws into independent Poisson counts.
+
 ## 0.2.0
 
 Modules:

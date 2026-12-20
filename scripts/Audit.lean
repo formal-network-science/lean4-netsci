@@ -5,7 +5,11 @@ public meta import Lean.Elab.Command
 -- check (the module system hides them from a plain `import`). Generate the lines with
 --   (echo NetworkScience.lean; find NetworkScience -name '*.lean') | sort | sed 's/\.lean$//; s#/#.#g; s/^/import all /'
 import all NetworkScience
+import all NetworkScience.ForMathlib.Algebra.BigOperators.FinPairs
 import all NetworkScience.ForMathlib.Combinatorics.Pairing
+import all NetworkScience.ForMathlib.MeasureTheory.Integral.Dirichlet
+import all NetworkScience.ForMathlib.Probability.Poisson
+import all NetworkScience.ForMathlib.Probability.PoissonSplitting
 import all NetworkScience.Multigraph.Basic
 import all NetworkScience.Multigraph.Blocks
 import all NetworkScience.Multigraph.Configuration
@@ -42,6 +46,11 @@ meta def mainResults : List (String × Name) := [
   ("Directed quotients compose", ``NetworkScience.Multigraph.Directed.quotient_quotient),
   ("The pairings of a finite set", ``Equiv.Perm.card_isPairing),
   ("The pairings with given class-pair counts", ``Equiv.Perm.card_isPairing_classPairCount),
+  ("The Dirichlet integral over the simplex", ``MeasureTheory.integral_lowerSimplex_rpow),
+  ("The moments of the Dirichlet law", ``ProbabilityTheory.integral_prod_pow_dirichletMeasure),
+  ("Sums of independent Poisson variables", ``ProbabilityTheory.map_sum_pi_poissonMeasure),
+  ("The splitting of a Poisson number of draws",
+    ``ProbabilityTheory.poissonMeasure_bind_multinomialMeasure),
   ("The block counts of a configuration", ``NetworkScience.Multigraph.blockEdges_ofPairing),
   ("King's count of the configurations of a multigraph",
     ``NetworkScience.Multigraph.card_isPairing_ofPairing_eq)]
