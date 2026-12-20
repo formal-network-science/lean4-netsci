@@ -35,7 +35,7 @@ repositories below it share:
 | Hub of theory | [lean4-netsci-spectral](https://github.com/formal-network-science/lean4-netsci-spectral) | `NetSciSpectral` | what the papers on spectral graph theory: the spectra of graphs and of their operators, Cheeger inequalities and expansion share; their catalog |
 | Hub of theory | [lean4-netsci-statistics](https://github.com/formal-network-science/lean4-netsci-statistics) | `NetSciStatistics` | what the papers on the statistics of networks: identifiability, consistency, detectability thresholds and minimax rates of network models share; their catalog |
 | Library under one hub or several | `lean4-netsci-<family>` | `<Family>` (Section 2) | what only the papers of one family of methods share |
-| Paper | `lean4-<id>` | `<Root>` (Section 3) | one paper of a hub's catalog, or several on one topic (Section 2), as lean4-sbm holds the papers on the stochastic block model of graph-tool |
+| Paper | `lean4-<id>` | `<Root>` (Section 3) | one paper of a hub's catalog |
 
 The hubs under the root are of two kinds: hubs of methods, one for each task that methods perform on
 networks (detecting communities, generating networks), and hubs of theory, one for each kind of
@@ -46,8 +46,8 @@ compute it. A paper whose contribution is a theorem of the kind of a hub of theo
 also when it is about one model: the detectability thresholds, the consistency and the rates of
 recovery of the stochastic block model are in the statistics of networks, and the modularity of the
 graphs that ABCD generates is in random graphs. The stochastic block model as a method of inference
-is in community detection, where the papers on graph-tool's framework share the repository
-lean4-sbm; the generators built on it (EC-SBM, RECCS) are in network generation. The registry gives
+is in community detection, and the generators built on it (EC-SBM, RECCS) are in network
+generation. The registry gives
 each hub under the root its `kind`, `method` or `theory`; a sub-hub is of its hub's kind, and a
 library states none. Each paper has one entry in all the catalogs, whichever hubs use its results.
 
@@ -90,32 +90,26 @@ What may require what:
 - **Repository** `lean4-<id>`, where `<id>` is the paper's id in its hub's catalog: the method's
   name in lower case when the paper names one (`louvain`, `ec-sbm`), otherwise first author and
   year (`karrer2011`), with a keyword when two papers would share it (`peixoto2014-hierarchical`).
-  Ids are unique across all hubs. One paper per repository is the default, not a rule: papers on one
-  topic may share a repository (Section 3). Their entries then name it in `repo`
-  (`repo = "lean4-sbm"`) and share its root, named after the topic (`Sbm`), and each paper has a
-  name of its own (`paper`; at most one of them leaves it to its default, the root).
+  Ids are unique across all hubs. Each paper has a repository of its own: papers on one topic do
+  not share one, and what they share goes to the lowest node above them (Section 4).
 - **Root** `<Root>`, the catalog's `root`: the Lake package, and the directory that holds the
   repository's code. It is the method's name when the paper names one (`Louvain`), otherwise first
   author and year (`Newman2004`), with the id's keyword when there is one (`Newman2004Modularity`).
-  The names of the papers that share a repository follow the same rules (`Wcc`, `Karrer2011` and
-  `Peixoto2014Hierarchical` in lean4-sbm). The root follows the id: a repository whose id changes takes the root of
-  its new id, and its code, its namespaces and its Palomar submission follow. Only the entries of
-  one repository share a root. A hub's package names its library (`NetSciCommunityDetection`).
+  The root follows the id: a repository whose id changes takes the root of its new id, and its
+  code, its namespaces and its Palomar submission follow. No two repositories share a root. A hub's
+  package names its library (`NetSciCommunityDetection`).
 - **Library.** A library's repository is `lean4-netsci-<family>`, after the family it serves
   (`lean4-netsci-belief-propagation`). Its package, which names its library, is the family's name
   in upper camel case (`BeliefPropagation`), with the prefix `NetSci` when that name is the root of
-  a paper's repository (a library of the family of the stochastic block model would be `NetSciSbm`,
-  since `Sbm` is the root of lean4-sbm).
-- **Paper** `<Paper>`: the name of the paper's directories (`palomar/<Paper>/`, `docs/<Paper>/`,
-  and `<Root>/<Paper>/` in a repository with several papers), of its namespace and of its Palomar
-  submission. It is the root, unless the entry states another in the optional field `paper`: for a
-  repository with several papers, where each paper needs a name of its own, or when the maintainer
-  wants another name.
+  a paper's repository (a library of the family of the Louvain method would be `NetSciLouvain`,
+  since `Louvain` is the root of lean4-louvain).
+- **Paper** `<Paper>`: the name of the paper's directories (`palomar/<Paper>/`, `docs/<Paper>/`),
+  of its namespace and of its Palomar submission. It is the root, unless the entry states another
+  in the optional field `paper`, when the maintainer wants another name.
 - **Uniqueness.** A `paper` that an entry states is a capitalized Lean identifier, unique among the
   papers of all hubs, and is not the root of another repository: the modules `<Paper>.Challenge`
   and `<Paper>.Solution` would otherwise be under that root. It may be its own repository's root,
-  which is the default. The papers of one repository have distinct names. `scripts/status.py
-  check` checks all of this.
+  which is the default. `scripts/status.py check` checks all of this.
 - **Namespaces.** The paper's library is in the namespace `<Paper>`, the Challenge's theorems in
   `<Paper>Challenge`, the results the paper cites in `External.<Src>`, and general mathematics in
   Mathlib's namespaces. Namespaces do not follow directories (the skill's
@@ -135,9 +129,9 @@ What may require what:
 ## 3. Layout of a paper's repository, and of a hub
 
 A paper's repository has the skill's layout (`references/lean-project.md`, Sections 2 and 3), with
-the root `<Root>` for the skill's `ProjectName` and the paper `<Paper>` for its `PaperName`; for
-one paper, `<Paper>` is the root. `scripts/new_paper.py` creates the files marked *scaffold*, and
-the links to the private files (Section 7); the skill writes the rest.
+the root `<Root>` for the skill's `ProjectName` and the paper `<Paper>` for its `PaperName`, which
+is the root unless the entry names another. `scripts/new_paper.py` creates the files marked
+*scaffold*, and the links to the private files (Section 7); the skill writes the rest.
 
 ```text
 README.md                         scaffold: a stub; rewritten in the skill's Phase 8
@@ -186,30 +180,12 @@ the paper's library imports anything below it, and nothing in `Basic/` or `Exter
 `ProjectName` and `PaperName`, use `<Root>` and `<Paper>`.
 
 The audit, `scripts/Audit.lean`, imports with `import all` every module of `<Root>/` and the
-Solution of each submission, never a Challenge (the skill's `references/multi-paper.md`,
-Section 5). It covers the repositories that this one requires too (its `import all` lines include
-their modules, and CI builds their libraries first), so that one run checks every axiom that a
-result depends on.
-
-A repository with several papers has the layout of the skill's `references/multi-paper.md`: the
-shared code in `<Root>/Common/Basic/` and `<Root>/Common/External/`, and for each paper its
-library `<Root>/<Paper>/` (with its `Defs.lean`), its submission `palomar/<Paper>/` and its
-documents `docs/<Paper>/`, with the umbrella README at the top (`multi-paper.md`, Section 6). Its
-lakefile has the library `Common` (`globs = ["<Root>.Common.+"]`), one library per paper
-(`globs = ["<Root>.<Paper>.+"]`), and, last, `Palomar`, whose `roots` list each paper's two
-modules. When a paper joins a repository of one paper, the first paper keeps its name and its code
-moves, as `multi-paper.md`, Section 9, says: its library to `<Root>/<Paper>/` (`<Root>/<Root>/`
-when its name is the root), and `Basic/` and `External/` to `<Root>/Common/`. lean4-sbm starts
-with one paper, in the layout of one paper; when Karrer, Newman 2011 (`repo = "lean4-sbm"`,
-`root = "Sbm"`, `paper = "Karrer2011"`) joins Peixoto 2012 (`paper = "Peixoto2012"`), the
-repository has `Sbm/Common/`, `Sbm/Peixoto2012/` and `Sbm/Karrer2011/`. `scripts/new_paper.py`
-starts a repository with its first paper; the others join it by hand. In the rest of these conventions, `<Root>/Basic/`, `<Root>/External/` and
-`<Root>/Defs.lean` stand, in such a repository, for `<Root>/Common/Basic/`,
-`<Root>/Common/External/` and `<Root>/<Paper>/Defs.lean`.
+Solution of each submission, never a Challenge. It covers the repositories that this one requires
+too (its `import all` lines include their modules, and CI builds their libraries first), so that one
+run checks every axiom that a result depends on.
 
 Every repository of a paper has this layout, with no exception. To bring a repository to it, move
-its files with `git mv` and rename its modules by their exact names (the skill's
-`references/multi-paper.md`, Section 9).
+its files with `git mv` and rename its modules by their exact names.
 
 A hub has its library under `<Package>/` (with a README that says what is there and why), its
 catalog `catalog/papers.toml`, its README (whose tables `scripts/status.py` generates from the

@@ -56,12 +56,6 @@ family. It hard-links the compiled dependencies from local checkouts
 commit, and marks the paper `in-progress` in its hub's catalog. Nothing is downloaded, pushed or
 created on GitHub.
 
-- Papers on one topic may share a repository (CONVENTIONS, Sections 2 and 3). The script starts it
-  with the first of them, in the layout of one paper, and refuses a repository that exists: the
-  others join it by hand, as the skill's `references/multi-paper.md` says. When the second joins,
-  the first paper's code moves to `<Root>/<Root>/` and `<Root>/Common/` (its Section 9); each paper
-  then has a library, a submission and a directory of documents, and the README becomes the
-  umbrella README. Their entries are then marked `in-progress`.
 - `--no-seed` fetches the dependencies instead (`lake update`, `lake exe cache get`).
 - `--seed <path>` hard-links Mathlib from another local repository on the train.
 - A hard-linked file is shared by two checkouts. Both pin the same commits, so neither should
@@ -205,8 +199,7 @@ same way.
   errors: a bad registry or catalog, or a repository of a catalog, the root, a hub or a library that
   breaks the conventions.
 - To add a paper: add its `[[paper]]` entry to its hub's catalog (a paper in no catalog yet, an id
-  unused in every hub, and a root unused by the other repositories; for a shared repository, its
-  `repo`, its root and a `paper`), then `python3 scripts/status.py readme --write`. To add a hub: add it to the registry
+  unused in every hub, and a root unused by the other repositories), then `python3 scripts/status.py readme --write`. To add a hub: add it to the registry
   with its `parents` (the root, or the hub it is a sub-hub of) and its library's pin, give it a
   library that requires the libraries above it, a catalog and a README with the generated blocks. A
   library (role `library`) is added the same way, with no catalog: its `parents` are the hub of its
