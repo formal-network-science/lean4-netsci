@@ -26,7 +26,7 @@ result; a paper is with its method, unless its result is general
 ([conventions](docs/CONVENTIONS.md), Section 1). The papers on the stochastic block model, on
 inferring communities with it and on generating networks from it, share the repository lean4-sbm,
 in the catalog of community detection. The site
-[formal-network-science.github.io](https://formal-network-science.github.io/) draws the hubs, with
+[formal-network-science.vltanh.me](https://formal-network-science.vltanh.me/) draws the hubs, with
 the libraries under them and every entry of the hubs' catalogs.
 
 <!-- BEGIN collection:graph -->

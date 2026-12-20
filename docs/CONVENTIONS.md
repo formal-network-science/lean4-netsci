@@ -337,7 +337,7 @@ untracked `notes/` is this folder.
 Repositories are created in the GitHub organization
 [formal-network-science](https://github.com/formal-network-science), whose profile
 (`profile/README.md` in its repository `.github`) lists the root, the hubs and the libraries: a new
-hub or library is added there. Its site, <https://formal-network-science.github.io/> (repository
+hub or library is added there. Its site, <https://formal-network-science.vltanh.me/> (repository
 `formal-network-science.github.io`), reads the registry and the hubs' catalogs from GitHub, so a
 change to their fields is a change to the site.
 Creating a repository, pushing, changing its visibility, opening or closing pull requests, running
