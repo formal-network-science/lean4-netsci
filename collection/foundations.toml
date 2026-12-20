@@ -14,23 +14,23 @@ id = "graphs-partitions"
 name = "Simple graphs on a finite set of vertices and their partitions into blocks: degrees and degree sequences, the sizes of the blocks, the counts of edges between and within blocks (the block matrix), and the subgraph a partition induces on each block"
 status = "partial"
 home = "lean4-netsci"
-where = "Mathlib: SimpleGraph, SimpleGraph.degree, SimpleGraph.induce, Finpartition; degree sequences and the counts of edges between blocks are missing"
+where = "Mathlib: SimpleGraph, SimpleGraph.degree, SimpleGraph.induce, Finpartition; NetworkScience: partitions into labelled blocks and the sizes of the blocks (NetworkScience.Partition), and the counts of edges between blocks of a multigraph (NetworkScience.Multigraph.Blocks), which a simple graph has through Multigraph.ofSimpleGraph; degree sequences are missing"
 needed_by = ["lean4-netsci-community-detection: 1-13", "lean4-netsci-network-generation: 3-5", "lean4-netsci-graph-theory: 1, 4", "lean4-netsci-statistics: 1, 2, 5-9"]
 
 [[foundation]]
 id = "multigraphs"
 name = "Multigraphs with self-loops and parallel edges on a finite set of vertices, their adjacency counts (a self-loop counted twice), and the pairings of half-edges that the microcanonical and configuration models draw"
-status = "partial"
+status = "available"
 home = "lean4-netsci"
-where = "Mathlib: Graph, with edges named and their ends; adjacency counts and pairings of half-edges are missing"
+where = "NetworkScience: Multigraph and Multigraph.Directed, their adjacency counts, degrees, block counts and quotients (NetworkScience.Multigraph); the pairings of half-edges counted by the classes of their pairs (NetworkScience.ForMathlib.Combinatorics.Pairing), the multigraph of a pairing and King's count of the pairings that make a multigraph (NetworkScience.Multigraph.Configuration)"
 needed_by = ["lean4-netsci-community-detection: 9, 12", "lean4-netsci-network-generation: 2, 3", "lean4-netsci-random-graphs: 2"]
 
 [[foundation]]
 id = "graph-counts"
 name = "The number of simple graphs and of multigraphs with a given degree sequence and given counts of edges between blocks, its bounds and asymptotics, and the realizability of degree sequences (Erdős–Gallai)"
-status = "missing"
+status = "partial"
 home = "lean4-netsci"
-where = "-"
+where = "lean4-sbm (Peixoto 2012): the numbers of simple graphs, directed graphs and multigraphs with given block counts; bounds, asymptotics and the realizability of degree sequences are missing"
 needed_by = ["lean4-netsci-community-detection: 5, 9, 12", "lean4-netsci-network-generation: 2, 3", "lean4-netsci-graph-theory: 1", "lean4-netsci-random-graphs: 2"]
 
 [[foundation]]
