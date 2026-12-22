@@ -92,6 +92,11 @@ What may require what:
   year (`karrer2011`), with a keyword when two papers would share it (`peixoto2014-hierarchical`).
   Ids are unique across all hubs. Each paper has a repository of its own: papers on one topic do
   not share one, and what they share goes to the lowest node above them (Section 4).
+- **Repository outside the collection.** A paper of a catalog may be formalized outside the
+  collection, as one about more than networks is. Its entry then names the repository with its
+  owner (`repo = "vltanh/lean4-shannon1948"`) and has the status `formalized` and a `commit`, like
+  any other. The rules of this document do not apply to that repository, the tools do not check it,
+  and the train does not move it.
 - **Root** `<Root>`, the catalog's `root`: the Lake package, and the directory that holds the
   repository's code. It is the method's name when the paper names one (`Louvain`), otherwise first
   author and year (`Newman2004`), with the id's keyword when there is one (`Newman2004Modularity`).
@@ -222,6 +227,7 @@ up when that family's first paper starts.
 | A result of a source outside the catalogs that the paper cites | `<Root>/External/<Src>/`, unless a repository of the collection formalizes it already: then require that repository and prove this statement from its theorem |
 | A result of a paper of a catalog whose repository does not exist yet | `<Root>/External/<Src>/` (or the `External/<Src>/` of the lowest node above its users), stated in the source's terms and proved (the skill's Stage 2). Note it in that paper's entry (`covered_by`), so that its repository starts from it |
 | A result of a paper of a catalog that is formalized, on the train | require its repository (Section 6) |
+| A result of a paper of a catalog that is formalized outside the collection (Section 2) | `<Root>/External/<Src>/`, stated in the source's terms and proved: from that repository's theorem, required by hand at a commit, when its Lean and Mathlib are the train's |
 
 A paper's theorem that several repositories use is a foundation (the number of simple graphs with
 given degrees and edge counts between blocks, which the likelihoods of the stochastic block model
@@ -340,6 +346,7 @@ title in quotes and the venue, and says that it is a Lean 4 formalization.
 When the skill's completion gates are met:
 
 1. In its hub's catalog, set the entry to `status = "formalized"` with `commit = "<full hash>"`,
+   and with `repo = "<owner>/<name>"` when the repository is outside the collection (Section 2),
    correct its citation, and complete its `builds_on`. Update `covered_by` of the papers whose
    results it formalized in passing.
 2. Run `python3 scripts/status.py readme --write` and `python3 scripts/status.py check` here, and

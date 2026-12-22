@@ -9,6 +9,8 @@ repository with a library and no catalog, for what only the papers of one family
 its parents are the hub of its family's papers, or each hub that has papers of its family, and
 those papers require it through `uses`.
 An entry gives its parents as `parents = [...]`, or its one parent as `parent = "..."` (`parents_of`).
+A paper of a catalog may be formalized in a repository outside the collection, which its entry names
+with its owner (`Paper.external`): the train does not move it, and the workspace does not hold it.
 The repositories are in one directory, the workspace: this one and the private repository at its
 top, the hubs and the libraries in hubs/, the repositories of papers in papers/<hub>/ (`repo_path`).
 The private files of each repository are kept at the same place in the private repository
@@ -102,8 +104,14 @@ class Paper:
         return repo_path(self.repo, 'paper', self.hub)
 
     @property
+    def external(self) -> bool:
+        """Whether its repository is outside the collection: `repo` is then `<owner>/<name>`
+        (docs/CONVENTIONS.md, Section 2)."""
+        return '/' in self.repo
+
+    @property
     def github(self) -> str:
-        return f'https://github.com/{GITHUB_OWNER}/{self.repo}'
+        return 'https://github.com/' + (self.repo if self.external else f'{GITHUB_OWNER}/{self.repo}')
 
     @property
     def cite(self) -> str:
@@ -407,6 +415,15 @@ class Collection:
                 errors.append(f'{where}: no family {p.family} in its hub')
             if p.status == 'formalized' and not re.fullmatch(r'[0-9a-f]{40}', p.commit):
                 errors.append(f'{where}: a formalized paper needs the full hash of its commit')
+            if p.external:
+                owner = p.repo.partition('/')[0]
+                if not re.fullmatch(r'[A-Za-z0-9-]+/[A-Za-z0-9._-]+', p.repo):
+                    errors.append(f'{where}: repo {p.repo!r} is not <owner>/<name>')
+                elif owner.lower() == GITHUB_OWNER:
+                    errors.append(f'{where}: repo {p.repo!r} is of the collection: name it without its owner')
+                if p.status != 'formalized':
+                    errors.append(f'{where}: a repository outside the collection is named once the paper is '
+                                  'formalized there; until then, covered_by says what it has')
             if p.status == 'partial' and not p.covered_by:
                 errors.append(f'{where}: a partial paper says what covers it (covered_by)')
             for h in p.uses:
