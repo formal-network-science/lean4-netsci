@@ -152,6 +152,8 @@ def closure(reqs: list[dict]) -> list[dict]:
                 continue
             repo = sub['git'].rstrip('/').rsplit('/', 1)[-1]
             local = col.repo_path(repo)
+            if not local.is_dir():  # not in the workspace: the copy of the repository that requires it
+                local = r['local'] / '.lake' / 'packages' / name
             entry = dict(name=name, url=sub['git'], rev=sub['rev'], local=local if name != col.ROOT_PACKAGE else None)
             seen[name] = entry
             out.append(entry)
