@@ -28,8 +28,9 @@ needed_by = ["lean4-netsci-community-detection: 9, 12", "lean4-netsci-network-ge
 [[foundation]]
 id = "graph-counts"
 name = "The number of simple graphs and of multigraphs with a given degree sequence, its bounds and asymptotics, and the realizability of degree sequences (Erdős–Gallai)"
-status = "missing"
+status = "partial"
 home = "lean4-netsci"
+where = "lean4-fosdick2018: the reduction of Havel and Hakimi, which decides whether degrees are those of a simple graph (External.Havel1955), and the number of configurations of half-edges of a multigraph (Fosdick2018.equation4); the numbers of graphs with given degrees and the theorem of Erdős and Gallai are missing"
 needed_by = ["lean4-netsci-community-detection: 5, 9, 12", "lean4-netsci-network-generation: 2, 3", "lean4-netsci-graph-theory: 1", "lean4-netsci-random-graphs: 2"]
 
 [[foundation]]
@@ -53,7 +54,7 @@ id = "markov-chains"
 name = "Markov chains on finite sets of graphs and partitions: irreducibility, detailed balance and stationary laws, the Metropolis–Hastings and Gibbs samplers and their moves, and the connectivity of the spaces that edge swaps explore"
 status = "partial"
 home = "lean4-netsci"
-where = "Mathlib: Markov kernels and their invariant measures (ProbabilityTheory.Kernel.Invariant); the package lean4-markov-chains (https://github.com/vltanh/lean4-markov-chains): stationary laws, detailed balance, irreducibility and convergence on finite sets; the Metropolis–Hastings chain is in lean4-zhang2020 and, for every acceptance rule of Hastings 1970, in vltanh/lean4-hastings1970; the Gibbs sampler and the connectivity of the spaces that edge swaps explore are missing"
+where = "Mathlib: Markov kernels and their invariant measures (ProbabilityTheory.Kernel.Invariant); the package lean4-markov-chains (https://github.com/vltanh/lean4-markov-chains): stationary laws, detailed balance, irreducibility and convergence on finite sets; the Metropolis–Hastings chain is in lean4-zhang2020 and, for every acceptance rule of Hastings 1970, in vltanh/lean4-hastings1970; the connectivity of the spaces that edge swaps explore is in lean4-peixoto2012 for the simple graphs with given degrees (External.Taylor1981) and in lean4-fosdick2018 for the graphs with self-loops, multiple edges or both, labeled by stubs or by vertices, for the connected ones and for the simple directed graphs, with the uniform samplers that swaps give; the Gibbs sampler is missing"
 needed_by = ["lean4-netsci-community-detection: 4, 13", "lean4-netsci-network-generation: 2, 3", "lean4-netsci-statistics: 4, 7"]
 
 [[foundation]]
