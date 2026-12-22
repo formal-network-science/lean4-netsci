@@ -123,7 +123,7 @@ url = "https://github.com/formal-network-science/lean4-netsci-statistics"
 lean = "v4.37.0-rc1"
 require = "always"
 title = "The statistics of networks"
-summary = "What the papers on the statistics of networks share and the root library does not hold: nothing yet. Its catalog is for the papers on the identifiability of network models, detectability thresholds, the consistency of estimators, the number of communities, Bayesian consistency and posterior sampling, and exact recovery and minimax rates"
+summary = "What the papers on the statistics of networks share and the root library does not hold: nothing yet. Its catalog is for the papers on the identifiability of network models, detectability thresholds, the consistency of estimators, the number of communities, Bayesian consistency and posterior sampling, exact recovery and minimax rates, and exponential random graphs and latent spaces"
 
 [[repo]]
 name = "lean4-netsci-sbm"
