@@ -218,7 +218,7 @@ up when that family's first paper starts.
 | What two papers or more of one family use, in one hub or in several, when the family has a library | that library; the papers name it in `uses` |
 | What two papers or more of one hub use, or papers of a hub and of its sub-hubs | the library of the lowest hub above all of them |
 | What papers of hubs that have no hub above them all use, with no family library above them all, or a definition or result that textbooks state | the root library, `NetworkScience`, acknowledged to its source |
-| General mathematics | `<Root>/Basic/` while one repository uses it; once two do, `NetworkScience/ForMathlib/`, whatever their nodes; later Mathlib. A hub's or a library's `ForMathlib/` holds what only its own code needs |
+| General mathematics | `<Root>/Basic/` while one repository uses it; once two do, `NetworkScience/ForMathlib/`, or the `ForMathlib/` of a family's library when only that family's papers use it; later Mathlib |
 | A result of a source outside the catalogs that the paper cites | `<Root>/External/<Src>/`, unless a repository of the collection formalizes it already: then require that repository and prove this statement from its theorem |
 | A result of a paper of a catalog whose repository does not exist yet | `<Root>/External/<Src>/` (or the `External/<Src>/` of the lowest node above its users), stated in the source's terms and proved (the skill's Stage 2). Note it in that paper's entry (`covered_by`), so that its repository starts from it |
 | A result of a paper of a catalog that is formalized, on the train | require its repository (Section 6) |

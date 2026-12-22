@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0
+
+Removed: `NetworkScience.Count.Basic`, `NetworkScience.Count.SimpleGraphs`,
+`NetworkScience.Count.Multigraphs`, `NetworkScience.Count.Directed` and
+`NetworkScience.Count.Configurations`, the numbers of graphs and configurations with given block
+counts, which only papers on the stochastic block model use. They are in lean4-netsci-sbm, with the
+same names, as `NetSciSbm.Count.Basic`, `NetSciSbm.Count.SimpleGraphs`,
+`NetSciSbm.Count.Multigraphs`, `NetSciSbm.Count.Directed` and `NetSciSbm.Count.Configurations`.
+
 ## 0.3.0
 
 Modules:

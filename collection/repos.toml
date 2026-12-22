@@ -51,7 +51,7 @@ url = "https://github.com/formal-network-science/lean4-netsci"
 lean = "v4.37.0-rc1"
 require = "always"
 title = "Network science"
-summary = "General network science, which every repository shares: multigraphs and directed multigraphs with their degrees, partitions into blocks with the counts of edges between blocks and the quotient multigraph of the blocks, the pairings of half-edges of the configuration model, and the numbers of graphs, multigraphs and configurations with given block counts. Its foundations list what the papers of the hubs need next: the graphs with given degrees, and distributions and Markov chains on finite sets of graphs and partitions"
+summary = "General network science, which every repository shares: multigraphs and directed multigraphs with their degrees, partitions into blocks with the counts of edges between blocks and the quotient multigraph of the blocks, and the pairings of half-edges of the configuration model. Its foundations list what the papers of the hubs need next: the graphs with given degrees, and distributions and Markov chains on finite sets of graphs and partitions"
 
 [[repo]]
 name = "lean4-netsci-community-detection"
@@ -135,7 +135,7 @@ url = "https://github.com/formal-network-science/lean4-netsci-sbm"
 lean = "v4.37.0-rc1"
 require = "when-needed"
 title = "The stochastic block model"
-summary = "What the papers on the stochastic block model share and the libraries of the root and of their hub do not hold: the Poisson and microcanonical likelihoods of the degree-corrected model, and the priors of the partition and of the propensities of the vertices. It serves the papers on block models, degree correction and graph ensembles, on the resolution limits of the model and nested model selection, and on the algorithms of block model inference"
+summary = "What the papers on the stochastic block model share and the libraries of the root and of their hub do not hold: the Poisson and microcanonical likelihoods of the degree-corrected model, the priors of the partition and of the propensities of the vertices, the numbers of graphs, multigraphs and configurations with given block counts, and the bounds on factorials, multinomial and multiset coefficients of their asymptotics. It serves the papers on block models, degree correction and graph ensembles, on the resolution limits of the model and nested model selection, and on the algorithms of block model inference"
 
 [[repo]]
 name = "formalize-math-paper"
