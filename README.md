@@ -86,14 +86,14 @@ the collection at one commit, the train:
 | --- | --- |
 | Lean | `leanprover/lean4:v4.37.0-rc1` |
 | Mathlib | `v4.37.0-rc1` |
-| NetworkScience | [`f30a273`](https://github.com/formal-network-science/lean4-netsci/commit/f30a273e667a811c7f18eae034a322fc6eee9eca) |
-| NetSciCommunityDetection | [`afc1045`](https://github.com/formal-network-science/lean4-netsci-community-detection/commit/afc10457fd70413e4e20476c2db1871c46a08343) |
-| NetSciNetworkGeneration | [`3f24ac8`](https://github.com/formal-network-science/lean4-netsci-network-generation/commit/3f24ac8f803afb3fdf5930c987896c23e962f325) |
-| NetSciGraphTheory | [`bcc2da4`](https://github.com/formal-network-science/lean4-netsci-graph-theory/commit/bcc2da4c0138577a195f6de7bec7565548db13ad) |
-| NetSciRandomGraphs | [`97c49fc`](https://github.com/formal-network-science/lean4-netsci-random-graphs/commit/97c49fc678c4051257bf6cc888c8db531f4f8346) |
-| NetSciSpectral | [`11c09f3`](https://github.com/formal-network-science/lean4-netsci-spectral/commit/11c09f37d1e43142d00d2afacf9fdba576115def) |
-| NetSciStatistics | [`dd55ba9`](https://github.com/formal-network-science/lean4-netsci-statistics/commit/dd55ba91a66d9c34f4fc7af3a04a4f5f827b556e) |
-| NetSciSbm | [`967f439`](https://github.com/formal-network-science/lean4-netsci-sbm/commit/967f4399ed0006bd66c94fb46847e32ad3811b14) |
+| NetworkScience | [`ac83222`](https://github.com/formal-network-science/lean4-netsci/commit/ac8322235ac11cc6cc045a5c32536273ccbc33b8) |
+| NetSciCommunityDetection | [`b7f0ef4`](https://github.com/formal-network-science/lean4-netsci-community-detection/commit/b7f0ef44effb525bab5de07cbf8169f0895d9a41) |
+| NetSciNetworkGeneration | [`d28539b`](https://github.com/formal-network-science/lean4-netsci-network-generation/commit/d28539bd951022c917f5a73ca580a694e266e930) |
+| NetSciGraphTheory | [`9398f76`](https://github.com/formal-network-science/lean4-netsci-graph-theory/commit/9398f76f922dfb7d16849725dc5824c87f5badb1) |
+| NetSciRandomGraphs | [`b9ab390`](https://github.com/formal-network-science/lean4-netsci-random-graphs/commit/b9ab3900e50ef9826e40d11febaa2056cc30a637) |
+| NetSciSpectral | [`47635c0`](https://github.com/formal-network-science/lean4-netsci-spectral/commit/47635c0c96c55e0e35dde46144939d612b384ef6) |
+| NetSciStatistics | [`616dabd`](https://github.com/formal-network-science/lean4-netsci-statistics/commit/616dabd95a70758dbcc73499531117f33c677abe) |
+| NetSciSbm | [`67df6ce`](https://github.com/formal-network-science/lean4-netsci-sbm/commit/67df6ce4e570d1261fe1878b2ca0fa84a6592713) |
 
 <!-- END collection:train -->
 
