@@ -193,7 +193,7 @@ def order(c: col.Collection) -> None:
     by its lakefile (or, for one not in the workspace, by the conventions and its `builds_on`). The
     repositories of one step require none of one another, and move in parallel."""
     nodes = [r['name'] for r in c.library_repos()]
-    papers = list(dict.fromkeys(p.repo for p in c.papers if p.status == 'formalized' and not p.external))
+    papers = list(dict.fromkeys(p.repo for p in c.papers if p.status == 'formalized'))
     owner = {p.root: p.repo for p in c.papers} | {r['package']: r['name'] for r in c.repos if r.get('package')}
     deps: dict[str, set[str]] = {}
     for name in nodes + papers:
@@ -247,13 +247,9 @@ def main() -> None:
         order(c)
         return
     # One entry per repository.
-    papers = [p for p in list({p.repo: p for p in reversed(c.papers)}.values())[::-1] if not p.external]
+    papers = list({p.repo: p for p in reversed(c.papers)}.values())[::-1]
     if args.ids:
         papers = [c.paper(i) for i in args.ids]
-        for p in papers:
-            if p.external:
-                raise SystemExit(f'{p.id} is formalized in {p.repo}, outside the collection: the train does '
-                                 'not move it')
     rows = [(p, *state(c, p)) for p in papers]
     rows = [r for r in rows if r[1] != 'absent']
     if not args.ids and not args.behind:

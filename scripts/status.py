@@ -186,12 +186,10 @@ def check(c: col.Collection) -> int:
     warnings: list[str] = []
     pins = c.train.get('pins', {})
     # The repositories to look at: the registry's, and those of the catalogs' papers, each with its
-    # entries (several when its papers share it: formalize-math-paper, references/multi-paper.md). A
-    # repository outside the collection is not one of them.
+    # entries (several when its papers share it: formalize-math-paper, references/multi-paper.md).
     targets: dict[str, list[col.Paper]] = {r['name']: [] for r in c.repos if r.get('role') != 'tool'}
     for p in c.papers:
-        if not p.external:
-            targets.setdefault(p.repo, []).append(p)
+        targets.setdefault(p.repo, []).append(p)
     scanned: dict[str, dict] = {}
     for name, entries in targets.items():
         path = c.path(name)
@@ -440,8 +438,7 @@ def block_papers(c: col.Collection, hub: str) -> str:
                     f'({p.year}), [{p.title}]({p.url})')
             repo = f'[{p.repo}]({p.github})' if p.commit else ''
             if p.status == 'formalized':
-                item += f': {repo}' + (' (outside the collection)' if p.external else
-                                       '' if c.on_train(p.repo) else ' (off the train)')
+                item += f': {repo}' + ('' if c.on_train(p.repo) else ' (off the train)')
             elif p.status == 'in-progress':
                 item += ', in progress' + (f': {repo}' if repo else '')
             elif p.status == 'partial':

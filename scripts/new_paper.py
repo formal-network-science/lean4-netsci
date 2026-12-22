@@ -117,7 +117,7 @@ def requirements(c: col.Collection, p: col.Paper) -> tuple[list[dict], list[str]
         q = c.paper(dep)
         if q.repo == p.repo:
             continue   # a paper of the same repository: its library is imported directly
-        if q.commit and not q.external and q.path.is_dir() and c.on_train(q.repo):
+        if q.commit and q.path.is_dir() and c.on_train(q.repo):
             reqs.append(dict(name=q.root, url=q.github, rev=q.commit, local=q.path,
                              comment=f'{q.cite}, which this paper builds on.'))
         else:
@@ -179,9 +179,6 @@ def siblings_text(c: col.Collection, p: col.Paper, notes: list[str]) -> str:
                    '(formalize-math-paper, references/multi-paper.md, Section 4)')
         elif dep not in notes:
             how = f'formalized in {q.repo}, required at `{q.commit[:7]}`: import it (CONVENTIONS, Section 6)'
-        elif q.external:
-            how = (f'formalized in {q.repo}, outside the collection, at `{q.commit[:7]}`: state what the proofs '
-                   f'use in `{p.root}/External/` and prove it there (CONVENTIONS, Section 4)')
         elif q.status == 'formalized':
             how = (f'formalized in {q.repo}, which is off the train and cannot be required: state what the '
                    f'proofs use in `{p.root}/External/` and prove it there (CONVENTIONS, Section 4)')
