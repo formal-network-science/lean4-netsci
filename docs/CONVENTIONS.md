@@ -55,7 +55,9 @@ The catalogs are for papers about networks and graphs. A paper about something m
 as a theory of communication, a method of sampling or the perturbation of eigenvalues, is not in
 them, however much their papers cite it. Its formalization, when there is one, is a repository
 outside the collection, to which the rules of this document do not apply; Section 4 says how a
-paper uses its results.
+paper uses its results. A paper is in a catalog for what it proves, or for a definition, a model or
+an algorithm that it introduces. A comparison of existing methods, a study of data, and a shorter
+version of a paper that a catalog lists are not in them.
 
 A hub may have sub-hubs: hubs under it, each with its catalog, for a part of its field whose papers
 share more than the rest of the field does. A library is a repository with a library and no
