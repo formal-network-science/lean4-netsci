@@ -30,6 +30,16 @@ repositories below it share:
 | Root | [lean4-netsci](https://github.com/formal-network-science/lean4-netsci) | `NetworkScience` | general network science, which every repository shares, and the mathematics it needs; also the registry, the foundations, these conventions, the workflow and the tools |
 | Hub of methods | [lean4-netsci-community-detection](https://github.com/formal-network-science/lean4-netsci-community-detection) | `NetSciCommunityDetection` | what the papers on the methods that detect the communities of a network share; their catalog |
 | Hub of methods | [lean4-netsci-network-generation](https://github.com/formal-network-science/lean4-netsci-network-generation) | `NetSciNetworkGeneration` | what the papers on the methods that generate networks, and on the models they sample, share; their catalog |
+| Hub of methods | [lean4-netsci-centrality](https://github.com/formal-network-science/lean4-netsci-centrality) | `NetSciCentrality` | what the papers on the methods that rank the vertices of a network and measure their importance share; their catalog |
+| Hub of methods | [lean4-netsci-representation-learning](https://github.com/formal-network-science/lean4-netsci-representation-learning) | `NetSciRepresentationLearning` | what the papers on the methods that learn representations of vertices and graphs: node embeddings and graph neural networks share; their catalog |
+| Hub of methods | [lean4-netsci-alignment](https://github.com/formal-network-science/lean4-netsci-alignment) | `NetSciAlignment` | what the papers on the methods that match the vertices of networks and compare graphs share; their catalog |
+| Hub of methods | [lean4-netsci-reconstruction](https://github.com/formal-network-science/lean4-netsci-reconstruction) | `NetSciReconstruction` | what the papers on the methods that infer the edges of a network from data and predict its links share; their catalog |
+| Hub of methods | [lean4-netsci-anomaly-detection](https://github.com/formal-network-science/lean4-netsci-anomaly-detection) | `NetSciAnomalyDetection` | what the papers on the methods that find what departs from the rest of a network, and when a network changes, share; their catalog |
+| Hub of methods | [lean4-netsci-connectivity](https://github.com/formal-network-science/lean4-netsci-connectivity) | `NetSciConnectivity` | what the papers on the methods that raise or lower the connectivity of a network by changes of its edges and vertices share; their catalog |
+| Hub of methods | [lean4-netsci-dense-subgraphs](https://github.com/formal-network-science/lean4-netsci-dense-subgraphs) | `NetSciDenseSubgraphs` | what the papers on the methods that find dense and cohesive subgraphs share; their catalog |
+| Hub of methods | [lean4-netsci-sampling](https://github.com/formal-network-science/lean4-netsci-sampling) | `NetSciSampling` | what the papers on the methods that sample a network and estimate its properties from the sample share; their catalog |
+| Hub of methods | [lean4-netsci-reduction](https://github.com/formal-network-science/lean4-netsci-reduction) | `NetSciReduction` | what the papers on the methods that replace a network by a smaller one that keeps its main properties share; their catalog |
+| Hub of methods | [lean4-netsci-signed-networks](https://github.com/formal-network-science/lean4-netsci-signed-networks) | `NetSciSignedNetworks` | what the papers on the methods for networks with positive and negative edges, their balance and their partition, share; their catalog |
 | Hub of theory | [lean4-netsci-graph-theory](https://github.com/formal-network-science/lean4-netsci-graph-theory) | `NetSciGraphTheory` | what the papers on graph theory: the structure of graphs, connectivity and cuts, degree sequences and the counting of graphs share; their catalog |
 | Hub of theory | [lean4-netsci-random-graphs](https://github.com/formal-network-science/lean4-netsci-random-graphs) | `NetSciRandomGraphs` | what the papers on random graphs: the probability of random graph models, their thresholds, the giant component and graph limits share; their catalog |
 | Hub of theory | [lean4-netsci-spectral](https://github.com/formal-network-science/lean4-netsci-spectral) | `NetSciSpectral` | what the papers on spectral graph theory: the spectra of graphs and of their operators, Cheeger inequalities and expansion share; their catalog |
@@ -38,7 +48,7 @@ repositories below it share:
 | Paper | `lean4-<id>` | `<Root>` (Section 3) | one paper of a hub's catalog |
 
 The hubs under the root are of two kinds: hubs of methods, one for each task that methods perform on
-networks (detecting communities, generating networks), and hubs of theory, one for each kind of
+networks (detecting communities, generating networks, ranking vertices), and hubs of theory, one for each kind of
 general result (graph theory, random graphs, spectral graph theory, the statistics of networks). A
 paper whose contribution is a method is in the hub of the task it serves, with the method's
 objective, the limits of that objective (the resolution limit of modularity) and the algorithms that

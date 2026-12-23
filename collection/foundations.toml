@@ -15,7 +15,7 @@ name = "Simple graphs on a finite set of vertices and their partitions into bloc
 status = "partial"
 home = "lean4-netsci"
 where = "Mathlib: SimpleGraph, SimpleGraph.degree, SimpleGraph.induce, Finpartition; NetworkScience: partitions into labelled blocks and the sizes of the blocks (NetworkScience.Partition), and the counts of edges between blocks of a multigraph (NetworkScience.Multigraph.Blocks), which a simple graph has through Multigraph.ofSimpleGraph; degree sequences are missing"
-needed_by = ["lean4-netsci-community-detection: 1-13", "lean4-netsci-network-generation: 3-5", "lean4-netsci-graph-theory: 1, 4", "lean4-netsci-statistics: 1, 2, 5-9"]
+needed_by = ["lean4-netsci-community-detection: 1-13", "lean4-netsci-network-generation: 3-5", "lean4-netsci-dense-subgraphs: 1-3", "lean4-netsci-graph-theory: 1, 4", "lean4-netsci-statistics: 1, 2, 5-9"]
 
 [[foundation]]
 id = "multigraphs"
@@ -63,4 +63,4 @@ name = "The connectivity of a cluster: the subgraph it induces, its connected co
 status = "partial"
 home = "lean4-netsci"
 where = "Mathlib: SimpleGraph.Connected, connected components, SimpleGraph.IsEdgeConnected; minimum cuts and the thresholds of well-connectedness are missing"
-needed_by = ["lean4-netsci-community-detection: 2, 6, 11", "lean4-netsci-graph-theory: 2, 4"]
+needed_by = ["lean4-netsci-community-detection: 2, 6, 11", "lean4-netsci-connectivity: 2, 5", "lean4-netsci-dense-subgraphs: 2", "lean4-netsci-graph-theory: 2"]

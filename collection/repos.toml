@@ -24,6 +24,16 @@ mathlib = "v4.37.0-rc1"
 NetworkScience = "ac8322235ac11cc6cc045a5c32536273ccbc33b8"            # lean4-netsci 0.4.0
 NetSciCommunityDetection = "b7f0ef44effb525bab5de07cbf8169f0895d9a41"  # lean4-netsci-community-detection 0.1.0
 NetSciNetworkGeneration = "d28539bd951022c917f5a73ca580a694e266e930"   # lean4-netsci-network-generation 0.1.0
+NetSciCentrality = "97b6a040fbbb4d5b00285b9c46b8f87d788cdaee"          # lean4-netsci-centrality 0.1.0
+NetSciRepresentationLearning = "d0c3691478670fe57abd348997e8de953767e3cb"  # lean4-netsci-representation-learning 0.1.0
+NetSciAlignment = "931eb09fd448939b878375c5be4de80847c4ee29"           # lean4-netsci-alignment 0.1.0
+NetSciReconstruction = "999c6fc1d08e7138a3510d84b1f29ff29b0b48f9"      # lean4-netsci-reconstruction 0.1.0
+NetSciAnomalyDetection = "04453c711b7db04db4e620f6eff7ea33c88af3ae"    # lean4-netsci-anomaly-detection 0.1.0
+NetSciConnectivity = "68a41c683a2f301ae9a631a8d2d0eafb0a26a2a5"        # lean4-netsci-connectivity 0.1.0
+NetSciDenseSubgraphs = "a53b83454fb5b69cb4bb0162762f4395d949bd1e"      # lean4-netsci-dense-subgraphs 0.1.0
+NetSciSampling = "70f58dd4555ecc0e78e2ef2fffa42bce98dcce6e"            # lean4-netsci-sampling 0.1.0
+NetSciReduction = "eea4911d3294ebc6a44d55296f4f562a7af2502d"           # lean4-netsci-reduction 0.1.0
+NetSciSignedNetworks = "5f78018dc69477170664465ed660b5e14b194a16"      # lean4-netsci-signed-networks 0.1.0
 NetSciGraphTheory = "9398f76f922dfb7d16849725dc5824c87f5badb1"         # lean4-netsci-graph-theory 0.1.0
 NetSciRandomGraphs = "b9ab3900e50ef9826e40d11febaa2056cc30a637"        # lean4-netsci-random-graphs 0.1.0
 NetSciSpectral = "47635c0c96c55e0e35dde46144939d612b384ef6"            # lean4-netsci-spectral 0.1.0
@@ -78,6 +88,126 @@ title = "Network generation"
 summary = "What the papers on generating networks share and the root library does not hold: nothing yet. Its catalog is for the papers on generating networks with independent edges, with fixed degrees, and with constraints on degrees and blocks, the benchmarks with planted communities, the generators that reproduce an observed network, the geometric generators, and the learned generative models"
 
 [[repo]]
+name = "lean4-netsci-centrality"
+role = "hub"
+parents = ["lean4-netsci"]
+kind = "method"
+package = "NetSciCentrality"
+url = "https://github.com/formal-network-science/lean4-netsci-centrality"
+lean = "v4.37.0-rc1"
+require = "always"
+title = "Centrality and ranking"
+summary = "What the papers on centrality and ranking share and the root library does not hold: nothing yet. Its catalog is for the papers on the measures of the importance of a vertex that rest on shortest paths and flows, on walks and spectra, and on PageRank and the analysis of links, on their axioms and characterizations, and on the ranking of vertices from directed interactions"
+
+[[repo]]
+name = "lean4-netsci-representation-learning"
+role = "hub"
+parents = ["lean4-netsci"]
+kind = "method"
+package = "NetSciRepresentationLearning"
+url = "https://github.com/formal-network-science/lean4-netsci-representation-learning"
+lean = "v4.37.0-rc1"
+require = "always"
+title = "Representation learning"
+summary = "What the papers on representation learning on graphs share and the root library does not hold: nothing yet. Its catalog is for the papers on node embeddings, the models of graph neural networks, their expressive power, oversmoothing and over-squashing, their generalization and transferability, and semi-supervised learning on the vertices of a graph"
+
+[[repo]]
+name = "lean4-netsci-alignment"
+role = "hub"
+parents = ["lean4-netsci"]
+kind = "method"
+package = "NetSciAlignment"
+url = "https://github.com/formal-network-science/lean4-netsci-alignment"
+lean = "v4.37.0-rc1"
+require = "always"
+title = "Network alignment and comparison"
+summary = "What the papers on network alignment and comparison share and the root library does not hold: nothing yet. Its catalog is for the papers on the methods that match the vertices of two networks, and on the kernels and the distances that compare graphs"
+
+[[repo]]
+name = "lean4-netsci-reconstruction"
+role = "hub"
+parents = ["lean4-netsci"]
+kind = "method"
+package = "NetSciReconstruction"
+url = "https://github.com/formal-network-science/lean4-netsci-reconstruction"
+lean = "v4.37.0-rc1"
+require = "always"
+title = "Network reconstruction and link prediction"
+summary = "What the papers on network reconstruction and link prediction share and the root library does not hold: nothing yet. Its catalog is for the papers on the inference of the edges of a network from data, from dynamics, from an observation with errors or from queries, on the similarity of vertices, and on the prediction of links"
+
+[[repo]]
+name = "lean4-netsci-anomaly-detection"
+role = "hub"
+parents = ["lean4-netsci"]
+kind = "method"
+package = "NetSciAnomalyDetection"
+url = "https://github.com/formal-network-science/lean4-netsci-anomaly-detection"
+lean = "v4.37.0-rc1"
+require = "always"
+title = "Anomaly detection"
+summary = "What the papers on anomaly detection in networks share and the root library does not hold: nothing yet. Its catalog is for the papers on the methods that find the vertices, edges and subgraphs of a network that depart from the rest, and the times at which an evolving network changes"
+
+[[repo]]
+name = "lean4-netsci-connectivity"
+role = "hub"
+parents = ["lean4-netsci"]
+kind = "method"
+package = "NetSciConnectivity"
+url = "https://github.com/formal-network-science/lean4-netsci-connectivity"
+lean = "v4.37.0-rc1"
+require = "always"
+title = "Connectivity optimization"
+summary = "What the papers on connectivity optimization share and the root library does not hold: nothing yet. Its catalog is for the papers on the changes of the edges or vertices of a network that raise or lower its algebraic connectivity, its effective resistance, its edge connectivity, its spectral radius or its distances, and on the vertices and edges whose removal breaks it apart"
+
+[[repo]]
+name = "lean4-netsci-dense-subgraphs"
+role = "hub"
+parents = ["lean4-netsci"]
+kind = "method"
+package = "NetSciDenseSubgraphs"
+url = "https://github.com/formal-network-science/lean4-netsci-dense-subgraphs"
+lean = "v4.37.0-rc1"
+require = "always"
+title = "Dense subgraphs"
+summary = "What the papers on dense subgraphs share and the root library does not hold: nothing yet. Its catalog is for the papers on the subgraphs of largest density and the algorithms that find or approximate them, on cores and trusses, and on cliques and their relaxations"
+
+[[repo]]
+name = "lean4-netsci-sampling"
+role = "hub"
+parents = ["lean4-netsci"]
+kind = "method"
+package = "NetSciSampling"
+url = "https://github.com/formal-network-science/lean4-netsci-sampling"
+lean = "v4.37.0-rc1"
+require = "always"
+title = "Sampling and estimation"
+summary = "What the papers on sampling and estimation in networks share and the root library does not hold: nothing yet. Its catalog is for the papers on the designs that sample a network, on the estimates from few queries or one pass over the edges, and on the inference from a sampled network"
+
+[[repo]]
+name = "lean4-netsci-reduction"
+role = "hub"
+parents = ["lean4-netsci"]
+kind = "method"
+package = "NetSciReduction"
+url = "https://github.com/formal-network-science/lean4-netsci-reduction"
+lean = "v4.37.0-rc1"
+require = "always"
+title = "Network reduction"
+summary = "What the papers on network reduction share and the root library does not hold: nothing yet. Its catalog is for the papers on the smaller graphs that keep the distances, the cuts or the significant edges of a network, on its coarsenings and summaries, and on its compression"
+
+[[repo]]
+name = "lean4-netsci-signed-networks"
+role = "hub"
+parents = ["lean4-netsci"]
+kind = "method"
+package = "NetSciSignedNetworks"
+url = "https://github.com/formal-network-science/lean4-netsci-signed-networks"
+lean = "v4.37.0-rc1"
+require = "always"
+title = "Signed networks"
+summary = "What the papers on signed networks share and the root library does not hold: nothing yet. Its catalog is for the papers on structural balance and its measures, and on the partition of networks with positive and negative edges"
+
+[[repo]]
 name = "lean4-netsci-graph-theory"
 role = "hub"
 parents = ["lean4-netsci"]
@@ -87,7 +217,7 @@ url = "https://github.com/formal-network-science/lean4-netsci-graph-theory"
 lean = "v4.37.0-rc1"
 require = "always"
 title = "Graph theory"
-summary = "What the papers on graph theory share and the root library does not hold: nothing yet. Its catalog is for the papers on degree sequences and their realizations, paths, cuts and connectivity, the counting of graphs, core decompositions and dense subgraphs, and graph isomorphism"
+summary = "What the papers on graph theory share and the root library does not hold: nothing yet. Its catalog is for the papers on degree sequences and their realizations, paths, cuts and connectivity, the counting of graphs, extremal problems, and graph isomorphism"
 
 [[repo]]
 name = "lean4-netsci-random-graphs"
