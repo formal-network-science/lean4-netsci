@@ -63,7 +63,7 @@ url = "https://github.com/formal-network-science/lean4-netsci-community-detectio
 lean = "v4.37.0-rc1"
 require = "always"
 title = "Community detection"
-summary = "What the papers on inferring the communities of a network share and the root library does not hold: nothing yet. Its catalog is for the papers on the objectives that define communities and their resolution, the algorithms that optimize them, the methods of spectra, random walks and compression, the stochastic block model and its inference, the comparison and consensus of partitions, and the connectivity of the communities found"
+summary = "What the papers on inferring the communities of a network share and the root library does not hold: nothing yet. Its catalog is for the papers on the objectives that define communities and their resolution, the algorithms that optimize them, the methods of spectra, random walks and compression, the stochastic block model and its inference, the comparison and consensus of partitions, the connectivity of the communities found, the communities of temporal, multilayer and higher-order networks, and the search for the community of given vertices"
 
 [[repo]]
 name = "lean4-netsci-network-generation"
