@@ -5,13 +5,26 @@ public meta import Lean.Elab.Command
 -- check (the module system hides them from a plain `import`). Generate the lines with
 --   (echo NetworkScience.lean; find NetworkScience -name '*.lean') | sort | sed 's/\.lean$//; s#/#.#g; s/^/import all /'
 import all NetworkScience
+import all NetworkScience.ForMathlib.Algebra.BigOperators.DyadSum
 import all NetworkScience.ForMathlib.Algebra.BigOperators.FinPairs
 import all NetworkScience.ForMathlib.Algebra.BigOperators.Sym2
+import all NetworkScience.ForMathlib.Analysis.GeneralizedIterativeScaling
 import all NetworkScience.ForMathlib.Combinatorics.ClassCount
 import all NetworkScience.ForMathlib.Combinatorics.Pairing
+import all NetworkScience.ForMathlib.Combinatorics.SimpleGraph.SupEdge
+import all NetworkScience.ForMathlib.Combinatorics.SimpleGraph.Switching
+import all NetworkScience.ForMathlib.Data.Multiset.MapEq
+import all NetworkScience.ForMathlib.Data.Nat.DigitsUnique
+import all NetworkScience.ForMathlib.LinearAlgebra.Matrix.Irreducible
+import all NetworkScience.ForMathlib.LinearAlgebra.Matrix.Spectrum
 import all NetworkScience.ForMathlib.MeasureTheory.Integral.Dirichlet
+import all NetworkScience.ForMathlib.Order.EventuallyConst
+import all NetworkScience.ForMathlib.Probability.Binomial
+import all NetworkScience.ForMathlib.Probability.ChiSquared
+import all NetworkScience.ForMathlib.Probability.FiniteExponentialFamily
 import all NetworkScience.ForMathlib.Probability.Poisson
 import all NetworkScience.ForMathlib.Probability.PoissonSplitting
+import all NetworkScience.ForMathlib.Probability.SetBernoulli
 import all NetworkScience.Multigraph.Basic
 import all NetworkScience.Multigraph.Blocks
 import all NetworkScience.Multigraph.Configuration
@@ -53,6 +66,18 @@ meta def mainResults : List (String × Name) := [
   ("Sums of independent Poisson variables", ``ProbabilityTheory.map_sum_pi_poissonMeasure),
   ("The splitting of a Poisson number of draws",
     ``ProbabilityTheory.poissonMeasure_bind_multinomialMeasure),
+  ("The maps with given fibre sizes", ``Fintype.natCard_card_fiber_eq_multinomial),
+  ("Switchings join the simple graphs with the same degrees",
+    ``SimpleGraph.reflTransGen_switchStep),
+  ("Irreducibility as reachability", ``Matrix.isIrreducible_iff_transGen),
+  ("The dyads of an array are independent", ``Fintype.sum_prod_dyads),
+  ("The likelihood equations of a finite exponential family",
+    ``FiniteExpFamily.forall_prob_le_iff),
+  ("The maximum likelihood estimate exists", ``FiniteExpFamily.exists_forall_prob_le),
+  ("Generalized iterative scaling converges", ``GeneralizedIterativeScaling.exists_tendsto),
+  ("The chi-squared law", ``ProbabilityTheory.pi_gaussianReal_map_sum_sq),
+  ("The traces of a random subset on disjoint sets are independent",
+    ``ProbabilityTheory.iIndepFun_inter_setBernoulli),
   ("The block counts of a configuration", ``NetworkScience.Multigraph.blockEdges_ofPairing),
   ("King's count of the configurations of a multigraph",
     ``NetworkScience.Multigraph.card_isPairing_ofPairing_eq)]

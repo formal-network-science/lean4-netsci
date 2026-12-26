@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.5.0
+
+General mathematics that formalized papers had each in a copy of their own.
+
+Modules:
+
+- `NetworkScience.ForMathlib.Algebra.BigOperators.DyadSum`: products over the pairs `i < j`, and
+  sums over the arrays with a constant diagonal of a product over their dyads.
+- `NetworkScience.ForMathlib.Analysis.GeneralizedIterativeScaling`: the convergence of the iterative
+  scaling of Darroch and Ratcliff (1972), for constraints with a nonnegative solution.
+- `NetworkScience.ForMathlib.Combinatorics.SimpleGraph.Switching`: the switchings of two edges, and
+  the theorem that they join any two simple graphs with the same degrees (Petersen 1891, Hakimi 1962,
+  Taylor 1981).
+- `NetworkScience.ForMathlib.Combinatorics.SimpleGraph.SupEdge`: reachability after one more edge.
+- `NetworkScience.ForMathlib.Data.Multiset.MapEq`: multisets with equal images under related maps.
+- `NetworkScience.ForMathlib.Data.Nat.DigitsUnique`: a sum of powers of a base determines its digits.
+- `NetworkScience.ForMathlib.LinearAlgebra.Matrix.Irreducible`: the positive entries of the powers of
+  a nonnegative matrix, and irreducibility as reachability in the graph of its positive entries.
+- `NetworkScience.ForMathlib.LinearAlgebra.Matrix.Spectrum`: the points of the spectrum have
+  eigenvectors, stated for `Matrix.mulVec`.
+- `NetworkScience.ForMathlib.Order.EventuallyConst`: sequences that stop changing.
+- `NetworkScience.ForMathlib.Probability.Binomial`: the mean and the variance of a binomial variable.
+- `NetworkScience.ForMathlib.Probability.ChiSquared`: the law of the sum of the squares of independent
+  standard normal variables.
+- `NetworkScience.ForMathlib.Probability.FiniteExponentialFamily`: finite exponential families with
+  linear constraints, their likelihood equations, and the existence and uniqueness of the maximum
+  likelihood estimate.
+- `NetworkScience.ForMathlib.Probability.SetBernoulli`: random subsets with independent elements,
+  their traces on disjoint sets, and their increasing events.
+
+Additions to modules:
+
+- `NetworkScience.ForMathlib.Combinatorics.ClassCount`: the numbers of the maps with given fibre
+  sizes (`Fintype.natCard_card_fiber_eq_multinomial`), also in each class of the domain
+  (`Fintype.natCard_card_fiber_fiber_eq_prod_multinomial`), and the permutations that relate them.
+- `NetworkScience.ForMathlib.Combinatorics.Pairing`: `Equiv.Perm.isPairing_iff_forall` and
+  `Equiv.Perm.IsPairing.apply_apply`.
+
 ## 0.4.0
 
 Removed: `NetworkScience.Count.Basic`, `NetworkScience.Count.SimpleGraphs`,

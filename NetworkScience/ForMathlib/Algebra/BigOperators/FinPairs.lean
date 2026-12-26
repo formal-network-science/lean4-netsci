@@ -1,5 +1,6 @@
 module
 
+public import NetworkScience.ForMathlib.Algebra.BigOperators.DyadSum
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Fintype.Prod
@@ -14,7 +15,8 @@ public import Mathlib.Tactic.Ring
 Splitting a sum or a product over all pairs `(i, j)` into the pairs `i < j`, `j < i` and the
 diagonal, or over the pairs `i ≤ j`; for a symmetric function, the full product as a square times
 the diagonal; and grouping a sum or a product over all pairs by the values of a map at the two
-indices. -/
+indices. The splittings are those of `NetworkScience.ForMathlib.Algebra.BigOperators.DyadSum`, for
+any finite linear order. -/
 
 @[expose] public section
 
@@ -29,24 +31,7 @@ variable {n K : ℕ}
 diagonal. -/]
 theorem prod_pairs_split {M : Type*} [CommMonoid M] (H : Fin n → Fin n → M) :
     ∏ i, ∏ j, H i j = (∏ i, ∏ j with i < j, H i j) * (∏ i, ∏ j with i < j, H j i) * ∏ i, H i i := by
-  have hsplit : ∀ i, ∏ j, H i j = (∏ j with i < j, H i j) * (∏ j with j < i, H i j) * H i i := by
-    intro i
-    rw [← Finset.prod_filter_mul_prod_filter_not univ (fun j => i < j)]
-    rw [← Finset.prod_filter_mul_prod_filter_not (univ.filter fun j => ¬ i < j) (fun j => j < i)]
-    have : (univ.filter fun j => ¬ i < j).filter (fun j => ¬ j < i) = {i} := by
-      ext j
-      simp only [mem_filter, mem_univ, true_and, mem_singleton, not_lt]
-      exact ⟨fun h => le_antisymm h.1 h.2, fun h => by subst h; exact ⟨le_rfl, le_rfl⟩⟩
-    rw [this, Finset.prod_singleton, Finset.filter_filter]
-    have h2 : (univ.filter fun j => ¬ i < j ∧ j < i) = univ.filter fun j => j < i := by
-      ext j; simp only [mem_filter, mem_univ, true_and]
-      exact ⟨fun h => h.2, fun h => ⟨not_lt.mpr h.le, h⟩⟩
-    rw [h2, mul_assoc]
-  simp_rw [hsplit, Finset.prod_mul_distrib]
-  congr 2
-  rw [Finset.prod_comm' (t' := univ) (s' := fun j => univ.filter fun i => j < i)]
-  intro i j; simp
-
+  simp only [Fintype.prod_prod_eq_prod_lt_mul, Finset.prod_mul_distrib]
 
 /-- For a symmetric `H`, a product over all pairs is the square of the product over the pairs
 `i < j`, times the diagonal. -/
@@ -62,14 +47,12 @@ theorem prod_pairs_symm {M : Type*} [CommMonoid M] {H : Fin n → Fin n → M}
 all pairs. -/
 theorem sum_lt_add_half_diag {F : Fin n → Fin n → ℝ} (hF : ∀ i j, F i j = F j i) :
     (∑ i, ∑ j with i < j, F i j) + ∑ i, F i i / 2 = (1 / 2) * ∑ i, ∑ j, F i j := by
-  rw [sum_pairs_split, ← Finset.sum_div]
-  have : ∑ i, ∑ j with i < j, F j i = ∑ i, ∑ j with i < j, F i j :=
-    Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => (hF i j).symm
-  rw [this]; ring
-
+  rw [Fintype.sum_lt_add_sum_diag_div_two hF]
+  ring
 
 /-- Grouping a product over all pairs of indices by the values of `g` at the two indices. -/
-@[to_additive /-- Grouping a sum over all pairs of indices by the values of `g` at the two indices. -/]
+@[to_additive /-- Grouping a sum over all pairs of indices by the values of `g` at the two indices.
+-/]
 theorem prod_pairs_by_groups {M : Type*} [CommMonoid M] (g : Fin n → Fin K)
     (F : Fin K → Fin K → Fin n → Fin n → M) :
     ∏ i, ∏ j, F (g i) (g j) i j =

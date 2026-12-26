@@ -4,7 +4,7 @@ public import Mathlib.Probability.Distributions.Poisson.Basic
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 public import Mathlib.Data.Nat.Choose.Multinomial
-public import Mathlib.Algebra.MvPolynomial.Coeff
+public import NetworkScience.ForMathlib.Combinatorics.ClassCount
 
 /-! # The splitting of a Poisson number of independent draws
 
@@ -38,33 +38,12 @@ theorem prod_comp_eq_prod_pow_countVec {M : Type*} [CommMonoid M] {N : ℕ} (f :
 theorem card_countVec_eq (N : ℕ) (c : T → ℕ) :
     (Finset.univ.filter fun f : Fin N → T => countVec f = c).card =
       if ∑ t, c t = N then Nat.multinomial Finset.univ c else 0 := by
-  classical
-  set d : T →₀ ℕ := Finsupp.equivFunOnFinite.symm c with hd
-  have key := MvPolynomial.coeff_sum_X_pow_of_fintype (R := ℕ) d N
-  have hexp : (∑ t, MvPolynomial.X t : MvPolynomial T ℕ) ^ N =
-      ∑ f : Fin N → T, MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm (countVec f)) 1 := by
-    rw [← Fin.prod_const, Finset.prod_univ_sum]
-    simp only [Fintype.piFinset_univ]
-    refine Finset.sum_congr rfl fun f _ => ?_
-    rw [prod_comp_eq_prod_pow_countVec f MvPolynomial.X, MvPolynomial.monomial_eq, map_one, one_mul,
-      Finsupp.prod_fintype _ _ (fun _ => pow_zero _)]
+  simp only [funext_iff, countVec]
+  split_ifs with h
+  · exact Fintype.card_filter_card_fiber_eq_multinomial c (by rw [h, Fintype.card_fin])
+  · refine Finset.card_eq_zero.2 (Finset.filter_eq_empty_iff.2 fun f _ hf => h ?_)
+    rw [← Finset.sum_congr rfl fun t _ => hf t, Finset.sum_card_fiberwise_eq_card_filter]
     simp
-  rw [hexp, MvPolynomial.coeff_sum] at key
-  simp only [MvPolynomial.coeff_monomial] at key
-  rw [Finset.sum_boole] at key
-  have hsum : d.sum (fun _ m => m) = ∑ t, c t := by
-    rw [Finsupp.sum_fintype _ _ (fun _ => rfl)]; simp [hd]
-  have hmult : d.multinomial = Nat.multinomial Finset.univ c := by
-    rw [Finsupp.multinomial_eq_of_support_subset (Finset.subset_univ _)]
-    simp [hd]
-  rw [hsum, hmult] at key
-  simp only [Nat.cast_id] at key
-  rw [← key]
-  congr 1
-  ext f
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and, hd]
-  exact (Finsupp.equivFunOnFinite.symm.injective.eq_iff).symm
-
 
 variable [MeasurableSpace T] [MeasurableSingletonClass T]
 

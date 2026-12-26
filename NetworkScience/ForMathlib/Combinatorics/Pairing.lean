@@ -7,6 +7,7 @@ public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.GroupTheory.Perm.Centralizer
 public import Mathlib.GroupTheory.Perm.DomMulAct
 public import Mathlib.SetTheory.Cardinal.Finite
+public import NetworkScience.ForMathlib.Combinatorics.ClassCount
 
 /-! # Pairings of a finite set, counted by the classes of their pairs
 
@@ -47,12 +48,13 @@ def classPairCount [DecidableEq C] (c : S → C) (σ : Perm S) (x y : C) : ℕ :
 omit [Fintype S] [DecidableEq S] in
 /-- A pairing, element by element: each element is the partner of its partner, and differs from
 it. -/
-private theorem isPairing_iff_forall {σ : Perm S} :
+theorem isPairing_iff_forall {σ : Perm S} :
     IsPairing σ ↔ ∀ s, σ (σ s) = s ∧ σ s ≠ s := by
   simp only [IsPairing, Perm.ext_iff, Perm.mul_apply, Perm.one_apply, forall_and]
 
 omit [Fintype S] [DecidableEq S] in
-private theorem pairing_apply_apply {σ : Perm S} (hσ : IsPairing σ) (s : S) : σ (σ s) = s :=
+/-- The partner of the partner of an element is the element. -/
+theorem IsPairing.apply_apply {σ : Perm S} (hσ : IsPairing σ) (s : S) : σ (σ s) = s :=
   (isPairing_iff_forall.1 hσ s).1
 
 omit [DecidableEq S] in
@@ -72,22 +74,22 @@ theorem classPairCount_symm (hσ : IsPairing σ) (x y : C) :
     classPairCount c σ x y = classPairCount c σ y x := by
   unfold classPairCount
   refine card_nbij' σ σ ?_ ?_ ?_ ?_ <;> intro s hs
-  · simp only [mem_coe, mem_filter, mem_univ, true_and, pairing_apply_apply hσ] at hs ⊢
+  · simp only [mem_coe, mem_filter, mem_univ, true_and, hσ.apply_apply] at hs ⊢
     exact ⟨hs.2, hs.1⟩
-  · simp only [mem_coe, mem_filter, mem_univ, true_and, pairing_apply_apply hσ] at hs ⊢
+  · simp only [mem_coe, mem_filter, mem_univ, true_and, hσ.apply_apply] at hs ⊢
     exact ⟨hs.2, hs.1⟩
-  · exact pairing_apply_apply hσ s
-  · exact pairing_apply_apply hσ s
+  · exact hσ.apply_apply s
+  · exact hσ.apply_apply s
 
 theorem even_classPairCount_self (hσ : IsPairing σ) (x : C) : Even (classPairCount c σ x x) := by
   have hinv : ∀ s, (c (σ s) = x ∧ c (σ (σ s)) = x) ↔ (c s = x ∧ c (σ s) = x) := by
     intro s
-    rw [pairing_apply_apply hσ]
+    rw [hσ.apply_apply]
     exact And.comm
   set π := σ.subtypePerm (p := fun s => c s = x ∧ c (σ s) = x) hinv
   have h2 : π ^ 2 = 1 := by
     ext ⟨s, hs⟩
-    simp [π, sq, pairing_apply_apply hσ]
+    simp [π, sq, hσ.apply_apply]
   have hsupp : π.support = univ := by
     ext ⟨s, hs⟩
     simp [π, Perm.mem_support, hσ.2 s]
@@ -255,8 +257,8 @@ private def pairingSwapEquiv :
   invFun π :=
     { toFun := fun a => ⟨π.1 a, fun h => (π.2.2 a).1 h a.2⟩
       invFun := fun a => ⟨π.1 a, (π.2.2 a).2 a.2⟩
-      left_inv := fun a => Subtype.ext (pairing_apply_apply π.2.1 a)
-      right_inv := fun a => Subtype.ext (pairing_apply_apply π.2.1 a) }
+      left_inv := fun a => Subtype.ext (π.2.1.apply_apply a)
+      right_inv := fun a => Subtype.ext (π.2.1.apply_apply a) }
   left_inv e := by
     ext a
     show (if h : p a.1 then (e ⟨a.1, h⟩).1 else (e.symm ⟨a.1, h⟩).1) = (e a).1
@@ -300,13 +302,6 @@ private theorem pairing_minmax_eq [LinearOrder C] {a b x y : C} :
         exact ⟨rfl, rfl⟩
       · exact ⟨rfl, rfl⟩
 
-omit [DecidableEq S] in
-/-- The elements of a subtype with a property, counted in the ambient type. -/
-private theorem pairing_card_subtype_filter (p q : S → Prop) [DecidablePred p] [DecidablePred q] :
-    #{s : {s // p s} | q s.1} = #{s | p s ∧ q s} := by
-  rw [← Fintype.card_subtype, ← Fintype.card_subtype]
-  exact Fintype.card_congr (Equiv.subtypeSubtypeEquivSubtypeInter p q)
-
 /-- The pairings `σ` with `c ∘ σ = τ`, when `τ` has `M x y` elements of class `x` with value `y`,
 number `∏_{x < y} M_xy! ∏_x (M_xx - 1)!!` (Peixoto 2012, Eq. (38)): a bijection between the
 elements of class `x` and destination `y` and those of class `y` and destination `x` for
@@ -321,7 +316,7 @@ private theorem pairing_card_dest [Fintype C] [LinearOrder C] (τ : S → C) {M 
     fun s x y => pairing_minmax_eq
   rw [pairing_card_blocks β _ (fun j π => IsPairing π ∧ ∀ b, c (π b).1 = τ b.1)
     (fun σ hσ s => by
-      simp only [hβ, hσ.2 s, ← hσ.2 (σ s), pairing_apply_apply hσ.1, min_comm, max_comm])
+      simp only [hβ, hσ.2 s, ← hσ.2 (σ s), hσ.1.apply_apply, min_comm, max_comm])
     (fun σ h => by
       simp only [isPairing_iff_forall, Perm.subtypePerm_apply, Subtype.ext_iff, ne_eq]
       constructor
@@ -342,7 +337,7 @@ private theorem pairing_card_dest [Fintype C] [LinearOrder C] (τ : S → C) {M 
         (c b.1 = x ∧ τ b.1 = y) ∨ (c b.1 = y ∧ τ b.1 = x) := fun b => ((hβ' _ _ _).1 b.2).1
     have hL : Fintype.card {b : {s // β s = (x, y)} // c b.1 = x} = M x y := by
       rw [Fintype.card_subtype,
-        pairing_card_subtype_filter (fun s => β s = (x, y)) (fun s => c s = x), ← hτ x y]
+        Fintype.card_filter_subtype_val (fun s => β s = (x, y)) (fun s => c s = x), ← hτ x y]
       congr 1
       ext s
       simp only [mem_filter, mem_univ, true_and, hβ']
@@ -354,7 +349,8 @@ private theorem pairing_card_dest [Fintype C] [LinearOrder C] (τ : S → C) {M 
         exact ⟨⟨Or.inl ⟨h1, h2⟩, hxy.le⟩, h1⟩
     have hR : Fintype.card {b : {s // β s = (x, y)} // ¬ c b.1 = x} = M x y := by
       rw [Fintype.card_subtype,
-        pairing_card_subtype_filter (fun s => β s = (x, y)) (fun s => ¬ c s = x), hsymm, ← hτ y x]
+        Fintype.card_filter_subtype_val (fun s => β s = (x, y)) (fun s => ¬ c s = x), hsymm,
+        ← hτ y x]
       congr 1
       ext s
       simp only [mem_filter, mem_univ, true_and, hβ']
@@ -391,91 +387,6 @@ private theorem pairing_card_dest [Fintype C] [LinearOrder C] (τ : S → C) {M 
       ⟨isPairing_iff_forall.2 fun b => hempty.elim b, fun b => hempty.elim b⟩),
       Nat.card_eq_fintype_card, Fintype.card_perm, Fintype.card_eq_zero, Nat.factorial_zero]
 
-/-- Two functions whose fibers have the same sizes differ by a permutation of the domain. -/
-private theorem pairing_exists_perm_comp {α ι : Type*} [Fintype α] [DecidableEq ι] (f f₀ : α → ι)
-    (H : ∀ y, Fintype.card {a // f a = y} = Fintype.card {a // f₀ a = y}) :
-    ∃ h : Perm α, ∀ a, f₀ (h a) = f a :=
-  ⟨(Equiv.sigmaFiberEquiv f).symm.trans ((Equiv.sigmaCongrRight fun y =>
-    Fintype.equivOfCardEq (H y)).trans (Equiv.sigmaFiberEquiv f₀)),
-    fun a => ((Fintype.equivOfCardEq (H (f a))) ⟨a, rfl⟩).2⟩
-
-omit [Fintype S] [DecidableEq S] in
-/-- The functions on a set of size `n = ∑_y m_y` with fibers of sizes `m_y` number
-`n! / ∏_y m_y!`: the permutations of the set act on them transitively, each fiber of the action
-on a fixed function being a coset of the permutations preserving it, of size `∏_y m_y!`. -/
-private theorem pairing_card_fiber_sizes {α : Type*} [Fintype α] [DecidableEq α] [Fintype C]
-    (m : C → ℕ) (hm : ∑ y, m y = Fintype.card α) :
-    Nat.card {f : α → C // ∀ y, #{a | f a = y} = m y} = Nat.multinomial univ m := by
-  obtain ⟨f₀, hf₀⟩ : ∃ f₀ : α → C, ∀ y, #{a | f₀ a = y} = m y := by
-    let e : α ≃ Σ y, Fin (m y) := Fintype.equivOfCardEq (by simp [hm])
-    refine ⟨fun a => (e a).1, fun y => ?_⟩
-    rw [← Fintype.card_subtype, Fintype.card_congr (e.subtypeEquiv (q := fun p => p.1 = y)
-      fun _ => Iff.rfl), Fintype.card_congr (Equiv.sigmaSubtype y), Fintype.card_fin]
-  have hfib : ∀ f : {f : α → C // ∀ y, #{a | f a = y} = m y},
-      Nat.card {g : Perm α // (fun a => f₀ (g a)) = f.1} = ∏ y, (m y).factorial := by
-    intro f
-    obtain ⟨h, hh⟩ := pairing_exists_perm_comp f.1 f₀ fun y => by
-      rw [Fintype.card_subtype, Fintype.card_subtype, f.2, hf₀]
-    rw [Nat.card_congr (Equiv.subtypeEquiv (q := fun g : Perm α => f₀ ∘ ⇑g = f₀)
-      (Equiv.mulRight h⁻¹)
-      fun g => ?_), Nat.card_eq_fintype_card, DomMulAct.stabilizer_card]
-    · simp only [Fintype.card_subtype, hf₀]
-    · simp only [funext_iff, Function.comp_apply, Equiv.coe_mulRight, Perm.mul_apply]
-      constructor
-      · intro hg a
-        rw [hg, ← hh]
-        simp
-      · intro hg a
-        rw [← hh, ← hg (h a)]
-        simp
-  have hsigma := Nat.card_congr (Equiv.sigmaSubtypeFiberEquiv (fun g : Perm α => fun a => f₀ (g a))
-    (fun f => ∀ y, #{a | f a = y} = m y) fun g y => by
-      rw [← hf₀ y, ← Fintype.card_subtype, ← Fintype.card_subtype]
-      exact Fintype.card_congr (g.subtypeEquiv (p := fun a => f₀ (g a) = y)
-        (q := fun a => f₀ a = y) fun _ => Iff.rfl))
-  rw [Nat.card_sigma] at hsigma
-  simp only [hfib] at hsigma
-  rw [sum_const, card_univ, smul_eq_mul, ← Nat.card_eq_fintype_card,
-    Nat.card_eq_fintype_card (α := Perm α), Fintype.card_perm] at hsigma
-  have hspec := Nat.multinomial_spec univ m
-  rw [hm, ← hsigma, mul_comm] at hspec
-  exact (Nat.eq_of_mul_eq_mul_right (prod_pos fun y _ => Nat.factorial_pos _) hspec).symm
-
-omit [DecidableEq S] in
-/-- The value of a family of functions on the classes at an element, read in its class. -/
-private theorem pairing_apply_mk [Fintype C] (M : C → C → ℕ)
-    (g : ∀ x, {f : {s // c s = x} → C // ∀ y, #{s | f s = y} = M x y}) (x : C)
-    (s : {s // c s = x}) : (g (c s.1)).1 ⟨s.1, rfl⟩ = (g x).1 s := by
-  obtain ⟨s, rfl⟩ := s
-  rfl
-
-omit [DecidableEq S] in
-/-- A destination map is a function on each class. -/
-private def pairingDestEquiv [Fintype C] (M : C → C → ℕ) :
-    {τ : S → C // ∀ x y, #{s | c s = x ∧ τ s = y} = M x y} ≃
-      ∀ x, {f : {s // c s = x} → C // ∀ y, #{s | f s = y} = M x y} where
-  toFun τ x := ⟨fun s => τ.1 s.1, fun y =>
-    (pairing_card_subtype_filter (fun s => c s = x) (fun s => τ.1 s = y)).trans (τ.2 x y)⟩
-  invFun g := ⟨fun s => (g (c s)).1 ⟨s, rfl⟩, fun x y => by
-    rw [← pairing_card_subtype_filter (fun s => c s = x) (fun s => (g (c s)).1 ⟨s, rfl⟩ = y)]
-    simpa only [pairing_apply_mk] using (g x).2 y⟩
-  left_inv τ := rfl
-  right_inv g := by
-    funext x
-    ext s
-    exact pairing_apply_mk c M g x s
-
-/-- The destination maps `τ` with `M x y` elements of class `x` and value `y` number
-`∏_x d_x! / ∏_y M_xy!` (Peixoto 2012, Eq. (37)): on each class, a function with fibers of sizes
-`M x y`. -/
-private theorem pairing_card_dest_maps [Fintype C] (M : C → C → ℕ)
-    (hrow : ∀ x, ∑ y, M x y = #{s | c s = x}) :
-    Nat.card {τ : S → C // ∀ x y, #{s | c s = x ∧ τ s = y} = M x y} =
-      ∏ x, Nat.multinomial univ (M x) := by
-  rw [Nat.card_congr (pairingDestEquiv c M), Nat.card_pi]
-  refine prod_congr rfl fun x _ => pairing_card_fiber_sizes (M x) ?_
-  rw [hrow, Fintype.card_subtype]
-
 end ClassPairs
 
 variable (c : S → C)
@@ -493,7 +404,7 @@ theorem card_isPairing_classPairCount [Fintype C] [LinearOrder C] {M : C → C �
     Nat.card {σ : Perm S // IsPairing σ ∧ classPairCount c σ = M} =
       (∏ x, Nat.multinomial univ (M x)) * (∏ x, ∏ y with x < y, (M x y).factorial) *
         ∏ x, (M x x - 1).doubleFactorial := by
-  rw [mul_assoc, ← pairing_card_dest_maps c M hrow,
+  rw [mul_assoc, ← Fintype.natCard_card_fiber_fiber_eq_prod_multinomial c M hrow,
     ← Nat.card_congr (Equiv.subtypeSubtypeEquivSubtypeInter IsPairing
       fun σ => classPairCount c σ = M),
     ← Nat.card_congr (Equiv.sigmaSubtypeFiberEquivSubtype
