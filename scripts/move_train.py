@@ -116,6 +116,9 @@ def move(c: col.Collection, p: col.Paper, reqs: list[dict], cannot: list[str], s
     if not (seed / '.lake' / 'packages' / 'mathlib').is_dir():
         raise SystemExit(f'{p.repo}: {seed} has no compiled Mathlib to seed from: name a checkout on the '
                          'train that has one with --seed')
+    # The requirements that stay, and what they require, as the repository's own manifest pins them.
+    names = {n for n, _ in kept}
+    names |= {x for n in names for x in np.manifest_names(repo / '.lake' / 'packages' / n)}
     # Seed first: if a copy fails, the lakefile and the toolchain are still those of the last commit,
     # and the move can run again.
     shutil.rmtree(repo / '.lake' / 'packages', ignore_errors=True)
@@ -125,10 +128,9 @@ def move(c: col.Collection, p: col.Paper, reqs: list[dict], cannot: list[str], s
     if kept:
         # The manifest keeps the entries of the requirements that stay, which Lake resolves itself.
         manifest = json.loads((repo / 'lake-manifest.json').read_text())
-        listed = {e['name'] for e in manifest['packages']}
-        names = {n for n, _ in kept}
+        listed = {np.plain_name(e['name']) for e in manifest['packages']}
         manifest['packages'] = [e for e in old_manifest['packages']
-                                if e['name'] in names and e['name'] not in listed] + manifest['packages']
+                                if np.plain_name(e['name']) in names - listed] + manifest['packages']
         (repo / 'lake-manifest.json').write_text(np.lake_json(manifest))
     # A package cloned afresh with no build of its own writes only into its own new directory, and is
     # built; every other package shares its build with other checkouts by hard links, and must be up

@@ -152,8 +152,11 @@ def closure(reqs: list[dict]) -> list[dict]:
                 continue
             repo = sub['git'].rstrip('/').rsplit('/', 1)[-1]
             local = col.repo_path(repo)
-            if not local.is_dir():  # not in the workspace: the copy of the repository that requires it
-                local = r['local'] / '.lake' / 'packages' / name
+            if not local.is_dir():  # not in the workspace: the copy beside the one that requires it, or in it
+                copies = r['local'].parent
+                if copies.parts[-2:] != ('.lake', 'packages'):
+                    copies = r['local'] / '.lake' / 'packages'
+                local = copies / name
             entry = dict(name=name, url=sub['git'], rev=sub['rev'], local=local if name != col.ROOT_PACKAGE else None)
             seen[name] = entry
             out.append(entry)
@@ -198,8 +201,25 @@ def siblings_text(c: col.Collection, p: col.Paper, notes: list[str]) -> str:
 # Lake
 
 
+def plain_name(name: str) -> str:
+    """A package's name as its lakefile and its directory in .lake/packages write it, from a
+    manifest's, which has guillemets around a name that is not an identifier: «cslib-frontier»."""
+    return name.replace('«', '').replace('»', '')
+
+
+def lake_name(name: str) -> str:
+    """The name as a manifest writes it, which is the only form that Lake reads there."""
+    return name if all(part.isidentifier() for part in name.split('.')) else f'«{name}»'
+
+
+def manifest_names(package: Path) -> set[str]:
+    """The packages that a package's own manifest lists: its requirements, and theirs."""
+    f = package / 'lake-manifest.json'
+    return {plain_name(e['name']) for e in json.loads(f.read_text())['packages']} if f.is_file() else set()
+
+
 def manifest_entry(name: str, url: str, rev: str, inherited: bool) -> dict:
-    return {'url': url, 'type': 'git', 'subDir': None, 'scope': '', 'rev': rev, 'name': name,
+    return {'url': url, 'type': 'git', 'subDir': None, 'scope': '', 'rev': rev, 'name': lake_name(name),
             'manifestFile': 'lake-manifest.json', 'inputRev': rev, 'inherited': inherited,
             'configFile': 'lakefile.toml'}
 
@@ -253,7 +273,7 @@ def vendor_local(name: str, url: str, rev: str, local: Path, packages: Path) -> 
 
 def seed_packages(c: col.Collection, root: str, reqs: list[dict], seed: Path, repo: Path) -> list[dict]:
     m = check_seed(c, seed)
-    by = {e['name']: e for e in m['packages']}
+    by = {plain_name(e['name']): e for e in m['packages']}
     packages = repo / '.lake' / 'packages'
     packages.mkdir(parents=True)
     inherited = closure(reqs)
@@ -271,15 +291,12 @@ def seed_packages(c: col.Collection, root: str, reqs: list[dict], seed: Path, re
         if r['local'] is not None:
             entries.append(manifest_entry(r['name'], r['url'], r['rev'], inherited=True))
             vendor_local(r['name'], r['url'], r['rev'], r['local'], packages)
-    # The seed's other packages: Mathlib's own requirements, and the collection's packages that the
-    # requirements require. Another collection package of the seed is not this repository's, nor is
-    # a package that the seed requires by path, which is not in its .lake/packages.
-    collection = {r['package'] for r in c.repos if r.get('package')} | {q.root for q in c.papers}
-    needed = {r['name'] for r in inherited}
+    # The rest comes from the seed: Mathlib's own requirements, and the root's library when only the
+    # requirements require it. The seed's other packages are the seed's, not this repository's.
+    rest = manifest_names(seed / '.lake' / 'packages' / 'mathlib') | {r['name'] for r in inherited}
+    rest -= set(direct) | {r['name'] for r in inherited if r['local'] is not None}
     for name, e in by.items():
-        if name in direct or e.get('type') == 'path' or (name in collection and name not in needed):
-            continue
-        if all(name != r['name'] for r in inherited if r['local'] is not None):
+        if name in rest:
             entries.append(dict(e, inherited=True))
             run(['cp', '-al', seed / '.lake' / 'packages' / name, packages / name], cwd=repo)
     manifest = {'version': m['version'], 'packagesDir': '.lake/packages', 'packages': entries,
