@@ -21,24 +21,24 @@ lean = "leanprover/lean4:v4.37.0-rc1"
 mathlib = "v4.37.0-rc1"
 
 [train.pins]
-NetworkScience = "ac8322235ac11cc6cc045a5c32536273ccbc33b8"            # lean4-netsci 0.4.0
-NetSciCommunityDetection = "b7f0ef44effb525bab5de07cbf8169f0895d9a41"  # lean4-netsci-community-detection 0.1.0
-NetSciNetworkGeneration = "d28539bd951022c917f5a73ca580a694e266e930"   # lean4-netsci-network-generation 0.1.0
-NetSciCentrality = "97b6a040fbbb4d5b00285b9c46b8f87d788cdaee"          # lean4-netsci-centrality 0.1.0
-NetSciRepresentationLearning = "d0c3691478670fe57abd348997e8de953767e3cb"  # lean4-netsci-representation-learning 0.1.0
-NetSciAlignment = "931eb09fd448939b878375c5be4de80847c4ee29"           # lean4-netsci-alignment 0.1.0
-NetSciReconstruction = "999c6fc1d08e7138a3510d84b1f29ff29b0b48f9"      # lean4-netsci-reconstruction 0.1.0
-NetSciAnomalyDetection = "04453c711b7db04db4e620f6eff7ea33c88af3ae"    # lean4-netsci-anomaly-detection 0.1.0
-NetSciConnectivity = "68a41c683a2f301ae9a631a8d2d0eafb0a26a2a5"        # lean4-netsci-connectivity 0.1.0
-NetSciDenseSubgraphs = "a53b83454fb5b69cb4bb0162762f4395d949bd1e"      # lean4-netsci-dense-subgraphs 0.1.0
-NetSciSampling = "70f58dd4555ecc0e78e2ef2fffa42bce98dcce6e"            # lean4-netsci-sampling 0.1.0
-NetSciReduction = "eea4911d3294ebc6a44d55296f4f562a7af2502d"           # lean4-netsci-reduction 0.1.0
-NetSciSignedNetworks = "5f78018dc69477170664465ed660b5e14b194a16"      # lean4-netsci-signed-networks 0.1.0
-NetSciGraphTheory = "9398f76f922dfb7d16849725dc5824c87f5badb1"         # lean4-netsci-graph-theory 0.1.0
-NetSciRandomGraphs = "b9ab3900e50ef9826e40d11febaa2056cc30a637"        # lean4-netsci-random-graphs 0.1.0
-NetSciSpectral = "47635c0c96c55e0e35dde46144939d612b384ef6"            # lean4-netsci-spectral 0.1.0
-NetSciStatistics = "616dabd95a70758dbcc73499531117f33c677abe"          # lean4-netsci-statistics 0.1.0
-NetSciSbm = "67df6ce4e570d1261fe1878b2ca0fa84a6592713"                 # lean4-netsci-sbm 0.3.0
+NetworkScience = "78578cc6543a9511477437727cc330846bf55712"            # lean4-netsci 0.5.0
+NetSciCommunityDetection = "20c5372e5ba7ef71f2d73924b7198f3b1c8b997d"  # lean4-netsci-community-detection 0.2.0
+NetSciNetworkGeneration = "73a4ab2bdd7953ebef80fadeac1a04321978cfdf"   # lean4-netsci-network-generation 0.1.0
+NetSciCentrality = "968f06bfa94c81e98b9f3f0cdccc447489b7f468"          # lean4-netsci-centrality 0.1.0
+NetSciRepresentationLearning = "1dfcffbc9998111276511c1ef4aba362e0abe6fd"  # lean4-netsci-representation-learning 0.1.0
+NetSciAlignment = "53c798b54736a825a07b1bf09c4adb6119212436"           # lean4-netsci-alignment 0.1.0
+NetSciReconstruction = "86a667e7fcd877ced0cd6feee37d21f6e4a974c0"      # lean4-netsci-reconstruction 0.1.0
+NetSciAnomalyDetection = "29d024c3010c7dd3a825323382afce3046055bee"    # lean4-netsci-anomaly-detection 0.1.0
+NetSciConnectivity = "4031b742c86ee406420953921dbb6ddbce86c995"        # lean4-netsci-connectivity 0.1.0
+NetSciDenseSubgraphs = "f72efa12e46649d8efe554a9243beb935b3cd637"      # lean4-netsci-dense-subgraphs 0.1.0
+NetSciSampling = "c0572c7181e22c038231fb24a771911a8c0c0013"            # lean4-netsci-sampling 0.1.0
+NetSciReduction = "5e0e5c525c11d22b63dc9b9912010c5ad6318cca"           # lean4-netsci-reduction 0.1.0
+NetSciSignedNetworks = "5188e9661eeb70911d9bcfaf83bdd11ec8de6072"      # lean4-netsci-signed-networks 0.1.0
+NetSciGraphTheory = "9f2269d883c3819536375c2f5fbac327fa5cd870"         # lean4-netsci-graph-theory 0.1.0
+NetSciRandomGraphs = "6c86a274b4d6289a97eb9c650f77ab9e5006e604"        # lean4-netsci-random-graphs 0.1.0
+NetSciSpectral = "fa2f9b65bf71edee8e13db4e6915fb58b5c5c0da"            # lean4-netsci-spectral 0.1.0
+NetSciStatistics = "052672ae53d21a9f7ce6b5abe9dde4be28059056"          # lean4-netsci-statistics 0.1.0
+NetSciSbm = "be7214ed6f0260fc6e52d0ed469b43dd8a02f63e"                 # lean4-netsci-sbm 0.4.0
 
 # role: root | hub | library (with a library and no catalog, under one hub or several) | paper |
 #   background (a formalized paper outside every catalog) | tool
@@ -61,7 +61,7 @@ url = "https://github.com/formal-network-science/lean4-netsci"
 lean = "v4.37.0-rc1"
 require = "always"
 title = "Network science"
-summary = "General network science, which every repository shares: multigraphs and directed multigraphs with their degrees, partitions into blocks with the counts of edges between blocks and the quotient multigraph of the blocks, and the pairings of half-edges of the configuration model. Its foundations list what the papers of the hubs need next: the graphs with given degrees, and distributions and Markov chains on finite sets of graphs and partitions"
+summary = "General network science, which every repository shares: multigraphs and directed multigraphs with their degrees, partitions into blocks with the counts of edges between blocks and the quotient multigraph of the blocks, and the pairings of half-edges of the configuration model; and general mathematics that Mathlib does not hold, on counting, matrices, probability laws and exponential families. Its foundations list what the papers of the hubs need next: the graphs with given degrees, and distributions and Markov chains on finite sets of graphs and partitions"
 
 [[repo]]
 name = "lean4-netsci-community-detection"
@@ -73,7 +73,7 @@ url = "https://github.com/formal-network-science/lean4-netsci-community-detectio
 lean = "v4.37.0-rc1"
 require = "always"
 title = "Community detection"
-summary = "What the papers on inferring the communities of a network share and the root library does not hold: nothing yet. Its catalog is for the papers on the objectives that define communities and their resolution, the algorithms that optimize them, the methods of spectra, random walks and compression, the stochastic block model and its inference, the comparison and consensus of partitions, the connectivity of the communities found, the communities of temporal, multilayer and higher-order networks, and the search for the community of given vertices"
+summary = "What the papers on inferring the communities of a network share and the root library does not hold: the searches that move one vertex at a time, whose rounds of strictly improving moves stop at a local optimum. Its catalog is for the papers on the objectives that define communities and their resolution, the algorithms that optimize them, the methods of spectra, random walks and compression, the stochastic block model and its inference, the comparison and consensus of partitions, the connectivity of the communities found, the communities of temporal, multilayer and higher-order networks, and the search for the community of given vertices"
 
 [[repo]]
 name = "lean4-netsci-network-generation"
@@ -265,7 +265,7 @@ url = "https://github.com/formal-network-science/lean4-netsci-sbm"
 lean = "v4.37.0-rc1"
 require = "when-needed"
 title = "The stochastic block model"
-summary = "What the papers on the stochastic block model share and the libraries of the root and of their hub do not hold: the Poisson and microcanonical likelihoods of the degree-corrected model, the priors of the partition and of the propensities of the vertices, the numbers of graphs, multigraphs and configurations with given block counts, and the bounds on factorials, multinomial and multiset coefficients of their asymptotics. It serves the papers on block models, degree correction and graph ensembles, on the resolution limits of the model and nested model selection, and on the algorithms of block model inference"
+summary = "What the papers on the stochastic block model share and the libraries of the root and of their hub do not hold: the Poisson and microcanonical likelihoods of the degree-corrected model, the priors of the partition and of the propensities of the vertices, the numbers of graphs, multigraphs and configurations with given block counts, the block counts when a vertex moves, the Metropolis–Hastings kernel, and the bounds on factorials, multinomial and multiset coefficients of their asymptotics. It serves the papers on block models, degree correction and graph ensembles, on the resolution limits of the model and nested model selection, and on the algorithms of block model inference"
 
 [[repo]]
 name = "formalize-math-paper"
